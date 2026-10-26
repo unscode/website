@@ -12,8 +12,7 @@ const PHRASES = [
 const INTERVAL_MS = 3200
 
 /** Mesmas cores do gradiente do logótipo Unscode (`icons/Unscode.tsx`). */
-const brandPhraseText =
-  'bg-gradient-to-r from-[#ff9640] via-[#fc4055] to-[#e31587] bg-clip-text text-transparent'
+const brandPhraseText = 'text-[#e31587] dark:text-[#ff7a9a]'
 const brandPhraseRule =
   'bg-gradient-to-r from-[#ff9640] via-[#fc4055] to-[#e31587]'
 
@@ -33,11 +32,11 @@ export function HeaderRotatingPhrase() {
   const text = PHRASES[index]
 
   return (
-    <span className='inline-block min-w-[19ch] pb-1 sm:min-w-[21ch]'>
-      <span key={text} className={`hero_phrase_anim inline-block ${brandPhraseText}`}>
+    <span className='inline-block min-w-[16ch] pb-1 text-left align-baseline sm:min-w-[18ch]'>
+      <span key={text} className={`hero_phrase_anim inline-block font-semibold ${brandPhraseText}`}>
         {text}
+        <span className={`mt-1 block h-0.5 w-full rounded-full ${brandPhraseRule}`} aria-hidden />
       </span>
-      <span className={`mt-1 block h-0.5 w-full rounded-full ${brandPhraseRule}`} aria-hidden />
     </span>
   )
 }
