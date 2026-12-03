@@ -1,7 +1,7 @@
 /** Dados do site usados em metadata, sitemap, manifest e JSON-LD. */
 export const SITE = {
   name: 'Unscode',
-  url: 'https://unscode.com',
+  url: 'https://www.unscode.com',
   email: 'contato@unscode.com',
   locale: 'pt_BR',
   title: 'Unscode — Desenvolvimento de software sob medida',

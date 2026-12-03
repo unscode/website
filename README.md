@@ -1,6 +1,6 @@
 # 🌐 Unscode website
 
-Site institucional da [Unscode](https://unscode.com) — desenvolvimento de software: aplicações web, APIs e integrações, dados, cloud e UX. Uma landing page única, em português (`lang="pt-br"`), com temas claro e escuro.
+Site institucional da [Unscode](https://www.unscode.com) — desenvolvimento de software: aplicações web, APIs e integrações, dados, cloud e UX. Uma landing page única, em português (`lang="pt-BR"`), com temas claro e escuro.
 
 ## 🧰 Stack
 
@@ -105,4 +105,5 @@ As regras para Claude Code, Cursor e afins estão em [`AGENTS.md`](AGENTS.md) (o
 ## ☁️ Deploy
 
 - ▲ **Vercel:** cada PR ganha um deploy de preview (check *Vercel* no PR); produção sai da `main`.
+- 🌍 **Domínio:** o canônico é `https://www.unscode.com` (`SITE.url` em `src/app/site.ts`); `unscode.com` redireciona para ele.
 - 🐳 **Docker:** `docker compose up -d --build` sobe a imagem standalone (`unscode-website:arm64`) na porta `3000`, com healthcheck.
