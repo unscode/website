@@ -5,24 +5,11 @@ module.exports = {
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
+  darkMode: 'class',
+  corePlugins: {
+    container: false,
+  },
   theme: {
-    container: {
-      center: true,
-      screens: {
-        DEFAULT: '100%',
-        sm: '100%',
-        md: '100%',
-        lg: '1024px',
-        xl: '1024px',
-      },
-      padding: {
-        DEFAULT: '2rem',
-        sm: '8rem',
-        md: '16rem',
-        lg: 0,
-        xl: 0,
-      },
-    },
     extend: {},
   },
   plugins: [],

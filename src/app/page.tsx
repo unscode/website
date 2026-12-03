@@ -1,464 +1,619 @@
-import React, { type CSSProperties } from 'react'
-import { IconTablerDevicesExclamation, IconTablerVectorBezier, IconTabler3dCubeSphere, IconTablerCloudComputing } from './components/icons'
-import computer from './assets/computer-min.svg'
+import React from 'react'
 import Unscode from './components/icons/Unscode'
 import { HeaderRotatingPhrase } from './components/HeaderRotatingPhrase'
-import { ServicesReveal } from './components/ServicesReveal'
-import illustration from './assets/illustration-min.svg'
-import Image from 'next/image'
+import { NAV_LINKS } from './components/navLinks'
+import { ScrollReveal } from './components/ScrollReveal'
+import { SiteHeader } from './components/SiteHeader'
 
-const servicesStagger = (ms: number): CSSProperties => ({
-  ['--services-stagger' as string]: `${ms}ms`,
-})
+const CONTACT_EMAIL = 'contato@unscode.com'
 
-function ServiceStepCheck() {
+function ArrowIcon() {
   return (
-    <span
-      className='flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-600/12 text-neutral-600 ring-1 ring-neutral-500/18 dark:bg-neutral-400/12 dark:text-neutral-300 dark:ring-neutral-400/22'
-      aria-hidden
-    >
-      <svg className='h-4 w-4' fill='none' viewBox='0 0 24 24' stroke='currentColor' strokeWidth={2.25}>
-        <path strokeLinecap='round' strokeLinejoin='round' d='M5 13l4 4L19 7' />
-      </svg>
-    </span>
+    <svg viewBox='0 0 24 24' aria-hidden>
+      <path d='M5 12h14M13 6l6 6-6 6' />
+    </svg>
   )
 }
 
-export default function Home() {
+function Ticks({ items }: { items: readonly string[] }) {
+  return (
+    <ul className='ticks'>
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  )
+}
 
+const SERVICES = [
+  {
+    title: 'Aplicações web',
+    text: 'Frontends responsivos e rápidos, com acessibilidade e SEO cuidados desde o primeiro componente.',
+    icon: (
+      <>
+        <rect x='3' y='4' width='18' height='12' rx='2' />
+        <path d='M8 20h8M12 16v4' />
+      </>
+    ),
+  },
+  {
+    title: 'APIs e integrações',
+    text: 'Serviços backend e integrações com sistemas legados ou de terceiros, preparados para falhas, filas e reenvios.',
+    icon: (
+      <>
+        <path d='M7 7h10M7 7l3-3M7 7l3 3' />
+        <path d='M17 17H7M17 17l-3-3M17 17l-3 3' />
+      </>
+    ),
+  },
+  {
+    title: 'UX / UI',
+    text: 'Fluxos claros, protótipos e sistemas de design que mantêm a marca consistente enquanto o produto cresce.',
+    icon: (
+      <>
+        <path d='M12 19l7-7 3 3-7 7z' />
+        <path d='M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z' />
+        <path d='M2 2l7.6 7.6' />
+        <circle cx='11' cy='11' r='2' />
+      </>
+    ),
+  },
+  {
+    title: 'Dados e automação',
+    text: 'ETL, APIs de dados e automações que ligam equipes e reduzem trabalho manual repetitivo.',
+    icon: (
+      <>
+        <ellipse cx='12' cy='5' rx='8' ry='3' />
+        <path d='M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6' />
+      </>
+    ),
+  },
+  {
+    title: 'Cloud e DevOps',
+    text: 'Containers, ambientes por estágio, backups e alertas — para dormir tranquilo quando o tráfego dispara.',
+    icon: <path d='M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.5A3.75 3.75 0 0 1 17.5 18z' />,
+  },
+  {
+    title: 'Evolução de sistemas',
+    text: 'Modernizamos sistemas existentes aos poucos, sem parar a operação: testes primeiro, refatoração depois.',
+    icon: (
+      <>
+        <path d='M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2' />
+        <path d='M21 4v5h-5M3 20v-5h5' />
+      </>
+    ),
+  },
+] as const
+
+const EXTRAS = [
+  'Testes automatizados',
+  'Code review',
+  'CI/CD',
+  'Documentação',
+  'Monitoramento',
+  'Backups',
+  'Acessibilidade',
+  'Design systems',
+] as const
+
+const STEPS = [
+  {
+    title: 'Discovery',
+    text: 'Entendemos o negócio, priorizamos e montamos um roadmap transparente com métricas acordadas.',
+  },
+  {
+    title: 'Protótipo',
+    text: 'Validamos fluxos e interface com protótipos antes de escrever a primeira linha de produção.',
+  },
+  {
+    title: 'Desenvolvimento',
+    text: 'Entregas iterativas, com demos frequentes e feedback contínuo da sua equipe.',
+  },
+  {
+    title: 'Go-live e evolução',
+    text: 'Lançamento com monitoramento, documentação e handoff — ou seguimos juntos evoluindo o produto.',
+  },
+] as const
+
+const STACK = [
+  { name: 'Next.js', initials: 'NX', area: 'Frontend' },
+  { name: 'React', initials: 'RE', area: 'Frontend' },
+  { name: 'TypeScript', initials: 'TS', area: 'Linguagem' },
+  { name: 'Laravel', initials: 'LV', area: 'Backend' },
+  { name: 'Go', initials: 'GO', area: 'Backend' },
+  { name: 'Swift', initials: 'SW', area: 'Mobile' },
+  { name: 'MySQL', initials: 'DB', area: 'Dados' },
+  { name: 'Docker', initials: 'DK', area: 'Infra' },
+] as const
+
+const FAQS = [
+  {
+    question: 'Que tipo de projeto vocês fazem?',
+    answer:
+      'Aplicações web, APIs e integrações, automações de dados e infraestrutura em nuvem — de MVPs a sistemas que já estão em produção e precisam evoluir.',
+  },
+  {
+    question: 'Vocês trabalham junto com equipes internas?',
+    answer:
+      'Sim. Podemos assumir o projeto de ponta a ponta ou trabalhar lado a lado com a sua equipe, com code review, documentação e handoff no final.',
+  },
+  {
+    question: 'Como acompanho o andamento do projeto?',
+    answer:
+      'Com um roadmap transparente e métricas acordadas no início, demos frequentes e acesso ao ambiente de homologação para testar cada entrega.',
+  },
+  {
+    question: 'Podem assumir um sistema que já existe?',
+    answer:
+      'Sim. Começamos entendendo o código e cobrindo o essencial com testes; depois evoluímos aos poucos, sem parar a operação.',
+  },
+  {
+    question: 'O que acontece depois do go-live?',
+    answer:
+      'O sistema vai para produção com monitoramento, alertas e documentação. A partir daí podemos seguir com a evolução e a manutenção, ou passar tudo para a sua equipe.',
+  },
+  {
+    question: 'Como começamos?',
+    answer:
+      'Com uma conversa: você conta o problema, nós fazemos perguntas e propomos um primeiro passo — normalmente um discovery curto para definir escopo e prioridades.',
+  },
+] as const
+
+
+const WITHOUT = [
+  'Entregas grandes e raras, sem visibilidade do progresso',
+  'Código sem testes que ninguém tem coragem de mudar',
+  'Deploys manuais e infraestrutura frágil',
+  'Conhecimento preso na cabeça de quem escreveu',
+] as const
+
+const WITH = [
+  'Entregas iterativas, com demos frequentes e feedback contínuo',
+  'Código legível, testado e revisado antes de cada merge',
+  'CI/CD, ambientes por estágio, backups e alertas',
+  'Documentação e handoff para a sua equipe',
+] as const
+
+export default function Home() {
   return (
     <>
-      <header className='relative mb-24 overflow-hidden pt-20'>
-        <div
-          className='pointer-events-none absolute -right-[20%] -top-24 h-[min(32rem,90vw)] w-[min(32rem,90vw)] rounded-full bg-neutral-500/[0.1] blur-[100px] dark:bg-neutral-500/[0.12]'
-          aria-hidden
-        />
-        <div
-          className='pointer-events-none absolute -left-[10%] top-[28%] h-[min(18rem,55vw)] w-[min(18rem,55vw)] rounded-full bg-neutral-400/[0.09] blur-[90px] dark:bg-neutral-500/[0.08]'
-          aria-hidden
-        />
-        <div
-          className='pointer-events-none absolute bottom-0 left-1/2 h-px w-[min(100%,48rem)] -translate-x-1/2 bg-gradient-to-r from-transparent via-neutral-400/18 to-transparent dark:via-neutral-500/14'
-          aria-hidden
-        />
-
-        <nav
-          className='fixed inset-x-0 top-0 z-50 border-b border-black/[0.06] bg-[rgb(var(--background-rgb))]/80 backdrop-blur-xl backdrop-saturate-150 dark:border-white/[0.08] dark:bg-[rgb(var(--background-rgb))]/75'
-          aria-label='Principal'
-        >
-          <div className='container flex h-[4.25rem] items-center justify-between'>
-            <a
-              href='/'
-              className='flex shrink-0 items-center rounded-lg outline-none ring-neutral-500 ring-offset-2 ring-offset-[rgb(var(--background-rgb))] transition-opacity hover:opacity-90 focus-visible:ring-2'
-            >
-              <Unscode className='w-[5.5rem]' aria-hidden />
-              <span className='sr-only'>Unscode — início</span>
-            </a>
-            <ul className='flex list-none items-center gap-1 sm:gap-2'>
-              <li>
-                <a
-                  className='rounded-lg px-3 py-2 text-sm font-medium text-black/80 outline-none ring-neutral-500 ring-offset-2 ring-offset-[rgb(var(--background-rgb))] transition-colors hover:bg-black/[0.04] hover:text-neutral-700 focus-visible:ring-2 dark:text-white/85 dark:hover:bg-white/[0.06] dark:hover:text-neutral-300'
-                  href='/'
-                >
-                  Início
-                </a>
-              </li>
-              <li>
-                <a
-                  className='rounded-lg px-3 py-2 text-sm font-medium text-black/80 outline-none ring-neutral-500 ring-offset-2 ring-offset-[rgb(var(--background-rgb))] transition-colors hover:bg-black/[0.04] hover:text-neutral-700 focus-visible:ring-2 dark:text-white/85 dark:hover:bg-white/[0.06] dark:hover:text-neutral-300'
-                  href='#services'
-                >
-                  Serviços
-                </a>
-              </li>
-              <li>
-                <a
-                  className='rounded-lg px-3 py-2 text-sm font-medium text-black/80 outline-none ring-neutral-500 ring-offset-2 ring-offset-[rgb(var(--background-rgb))] transition-colors hover:bg-black/[0.04] hover:text-neutral-700 focus-visible:ring-2 dark:text-white/85 dark:hover:bg-white/[0.06] dark:hover:text-neutral-300'
-                  href='#contact'
-                >
-                  Contato
-                </a>
-              </li>
-            </ul>
-          </div>
-        </nav>
-
-        <div className='container relative mx-auto'>
-          <div className='grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16'>
-            <div className='header-hero-animate space-y-6 lg:col-span-5 lg:space-y-7'>
-              <p className='inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-neutral-600 dark:text-neutral-400'>
-                <span className='h-1.5 w-1.5 rounded-full bg-neutral-500 dark:bg-neutral-400' aria-hidden />
-                Unscode — desenvolvimento de software
-              </p>
-              <h1 className='text-balance text-xl font-semibold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]'>
-                <span className='sr-only'>
-                  Criamos produtos digitais, aplicações na nuvem, software sob medida e integrações robustas, com
-                  engenharia, clareza e parceria de longo prazo.
-                </span>
-                <span aria-hidden='true'>
-                  Criamos <HeaderRotatingPhrase /> com engenharia, clareza e parceria de longo prazo.
-                </span>
-              </h1>
-              <p className='max-w-xl border-l-2 border-neutral-500/28 pl-5 text-lg leading-relaxed text-black/75 dark:border-neutral-400/32 dark:text-white/75'>
-                Ajudamos empresas e equipes de produto a criar e manter software na web e na nuvem — com arquitetura clara, código legível e entregas frequentes, para ir ao ar rápido e crescer com menos retrabalho.
-              </p>
-              <div className='flex flex-wrap gap-3 pt-1'>
-                <a
-                  href='#services'
-                  className='inline-flex items-center justify-center rounded-xl bg-neutral-800 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-neutral-900/20 transition-all hover:bg-neutral-900 hover:shadow-neutral-900/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[rgb(var(--background-rgb))] dark:hover:bg-neutral-600 dark:shadow-black/25'
-                >
-                  Conheça os serviços
-                </a>
-                <a
-                  href='#contact'
-                  className='inline-flex items-center justify-center rounded-xl border border-black/15 bg-black/[0.02] px-6 py-3 text-sm font-semibold transition-all hover:border-neutral-500/40 hover:bg-neutral-600/[0.08] hover:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[rgb(var(--background-rgb))] dark:border-white/20 dark:bg-white/[0.03] dark:hover:border-neutral-500/35 dark:hover:text-neutral-300'
-                >
-                  Fale conosco
-                </a>
-              </div>
-            </div>
-
-            <div className='relative flex justify-center lg:col-span-7 lg:justify-end'>
-              <div
-                className='pointer-events-none absolute right-[-5%] top-[2%] h-44 w-44 rounded-full bg-neutral-400/[0.1] blur-3xl dark:bg-neutral-500/[0.12]'
-                aria-hidden
-              />
-              <div
-                className='pointer-events-none absolute bottom-[8%] left-[-2%] h-36 w-36 rounded-full bg-neutral-400/[0.08] blur-3xl dark:bg-neutral-400/[0.08]'
-                aria-hidden
-              />
-              <div className='relative w-full lg:w-[min(100%,40rem)]'>
-                <div className='relative aspect-[440/280] w-full'>
-                  <Image
-                    fill
-                    className='object-cover'
-                    src={illustration}
-                    alt='Ilustração de equipe desenvolvendo software e infraestrutura na nuvem'
-                    sizes='(max-width: 1024px) 100vw, 40rem'
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main id='main-content' tabIndex={-1}>
-        <section
-          id='services'
-          className='container mx-auto mb-24 mt-24 scroll-mt-24'
-          aria-labelledby='services-heading'
-        >
-          <ServicesReveal>
-            <div
-              className='services-stagger-item mb-12 flex flex-col gap-8 lg:mb-16 lg:flex-row lg:items-end lg:gap-12'
-              style={servicesStagger(0)}
-            >
-              <div className='lg:max-w-xl lg:flex-1'>
-                <p className='mb-3 text-sm font-semibold uppercase tracking-wide text-neutral-600 dark:text-neutral-400'>
-                  O que fazemos
+        {/* ===================== Hero ===================== */}
+        <section className='hero' aria-labelledby='hero-title'>
+          <div className='wrap'>
+            <div className='hero-grid'>
+              <div>
+                <span className='pill enter' style={{ '--d': '0.03s' } as React.CSSProperties}>
+                  <i aria-hidden />
+                  Desenvolvimento de software
+                </span>
+
+                <h1 id='hero-title' className='enter' style={{ '--d': '0.08s' } as React.CSSProperties}>
+                  <span className='sr-only'>
+                    Unscode — criamos produtos digitais, aplicações na nuvem, software sob medida e integrações
+                    robustas.
+                  </span>
+                  <span aria-hidden>Criamos</span>
+                  <span aria-hidden>
+                    <HeaderRotatingPhrase />
+                  </span>
+                </h1>
+
+                <p className='hero-lead enter' style={{ '--d': '0.17s' } as React.CSSProperties}>
+                  Arquitetura clara, código legível e entregas frequentes — do protótipo à nuvem, com engenharia,
+                  clareza e parceria de longo prazo.
                 </p>
-                <h2
-                  id='services-heading'
-                  className='text-balance text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl lg:leading-tight'
-                >
-                  Do planeamento ao deploy, com um parceiro técnico alinhado ao seu produto.
-                </h2>
-              </div>
-              <div className='lg:max-w-md'>
-                <p className='mb-5 text-lg leading-relaxed text-black/75 dark:text-white/75'>
-                  Unimos desenvolvimento, desenho de experiência e infraestrutura para lançar software fiável, observável e fácil de evoluir — sem surpresas na manutenção.
-                </p>
-                <a
-                  href='#contact'
-                  className='inline-flex items-center justify-center rounded-lg bg-neutral-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[rgb(var(--background-rgb))] dark:hover:bg-neutral-600'
-                >
-                  Fale conosco
-                </a>
-              </div>
-            </div>
 
-            <div className='grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:gap-8'>
-              <article
-                className='service-card group services-stagger-item relative col-span-1 overflow-hidden rounded-3xl md:col-span-2 lg:col-span-2'
-                style={servicesStagger(90)}
-              >
-                <div
-                  className='h-full min-h-[22rem]'
-                  style={{
-                    backgroundImage:
-                      'linear-gradient(to right top, #27272a, #3f3f46, #52525b, #3f3f46, #27272a)',
-                  }}
-                >
-                  <div
-                    className='flex h-full min-h-[22rem] flex-col justify-between gap-6 p-8 pt-6 text-white'
-                    style={{
-                      backgroundImage: `url(${computer.src})`,
-                      backgroundRepeat: 'no-repeat',
-                      backgroundPosition: '95% 18%',
-                      backgroundSize: 'min(320px, 45%)',
-                    }}
-                  >
-                    <div className='service-card-icon-wrap inline-flex rounded-2xl bg-white/15 p-4 ring-1 ring-white/30 backdrop-blur-sm transition duration-500 group-hover:bg-white/25'>
-                      <IconTablerDevicesExclamation
-                        className='service-card-icon h-16 w-16 sm:h-20 sm:w-20'
-                        aria-hidden
-                      />
-                    </div>
-                    <div className='max-w-lg'>
-                      <h3 className='text-xs font-bold uppercase tracking-wider text-white/90'>Engenharia de produto</h3>
-                      <p className='mt-2 text-2xl font-semibold leading-snug sm:text-3xl'>Aplicações web, APIs e integrações</p>
-                      <p className='mt-3 text-base leading-relaxed text-white/85'>
-                        Construímos frontends responsivos, serviços backend e integrações com sistemas legados ou terceiros. Testes, revisão de código e pipelines CI/CD fazem parte do pacote.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <article
-                className='service-card group services-stagger-item flex min-h-[22rem] flex-col rounded-3xl border border-black/[0.08] bg-black/[0.02] transition-all duration-300 hover:border-neutral-500/28 hover:shadow-lg hover:shadow-neutral-500/5 dark:border-white/[0.1] dark:bg-white/[0.03] dark:hover:border-neutral-400/32'
-                style={servicesStagger(160)}
-              >
-                <div className='flex h-full flex-col justify-between gap-6 p-8 pt-6'>
-                  <div className='service-card-icon-wrap inline-flex rounded-2xl bg-neutral-600/10 p-4 text-neutral-600 ring-1 ring-neutral-500/12 transition duration-300 group-hover:bg-neutral-600/15 dark:bg-neutral-400/12 dark:text-neutral-300 dark:ring-neutral-400/18'>
-                    <IconTablerVectorBezier
-                      className='service-card-icon h-16 w-16 sm:h-20 sm:w-20'
-                      aria-hidden
-                    />
-                  </div>
-                  <div>
-                    <h3 className='text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400'>UX / UI</h3>
-                    <p className='mt-2 text-xl font-semibold leading-snug sm:text-2xl'>Experiência e interface</p>
-                    <p className='mt-3 text-base leading-relaxed text-black/75 dark:text-white/75'>
-                      Fluxos claros, protótipos e sistemas de design que mantêm a marca consistente enquanto o produto cresce.
-                    </p>
-                  </div>
-                </div>
-              </article>
-
-              <article
-                className='service-card group services-stagger-item flex min-h-[17rem] flex-col rounded-3xl border border-black/[0.08] bg-black/[0.02] transition-all duration-300 hover:border-neutral-500/28 hover:shadow-lg hover:shadow-neutral-500/5 dark:border-white/[0.1] dark:bg-white/[0.03] dark:hover:border-neutral-400/32'
-                style={servicesStagger(230)}
-              >
-                <div className='flex h-full flex-col justify-between gap-6 p-8 pt-6'>
-                  <div className='service-card-icon-wrap inline-flex rounded-2xl bg-neutral-600/10 p-4 text-neutral-600 ring-1 ring-neutral-500/12 transition duration-300 group-hover:bg-neutral-600/15 dark:bg-neutral-400/12 dark:text-neutral-300 dark:ring-neutral-400/18'>
-                    <IconTabler3dCubeSphere
-                      className='service-card-icon h-14 w-14 sm:h-16 sm:w-16'
-                      aria-hidden
-                    />
-                  </div>
-                  <div>
-                    <h3 className='text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400'>Dados &amp; automação</h3>
-                    <p className='mt-2 text-xl font-semibold leading-snug'>Modelos e pipelines</p>
-                    <p className='mt-3 text-base leading-relaxed text-black/75 dark:text-white/75'>
-                      ETL, APIs de dados e automações que ligam equipes e reduzem trabalho manual repetitivo.
-                    </p>
-                  </div>
-                </div>
-              </article>
-
-              <article
-                className='service-card group services-stagger-item flex min-h-[17rem] flex-col rounded-3xl border border-black/[0.08] bg-gradient-to-br from-neutral-600/[0.06] to-transparent transition-all duration-300 hover:border-neutral-500/32 hover:shadow-lg hover:shadow-neutral-500/8 dark:from-neutral-400/[0.08] dark:hover:border-neutral-400/35'
-                style={servicesStagger(300)}
-              >
-                <div className='flex h-full flex-col justify-between gap-6 p-8 pt-6'>
-                  <div className='flex flex-col gap-4'>
-                    <h3 className='text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400'>Como trabalhamos</h3>
-                    <p className='text-xl font-semibold leading-snug'>Da ideia à produção</p>
-                    <ul className='space-y-4 text-base leading-relaxed text-black/80 dark:text-white/80'>
-                      <li className='flex gap-3'>
-                        <ServiceStepCheck />
-                        <span>Discovery, priorização e roadmap transparente com métricas acordadas.</span>
-                      </li>
-                      <li className='flex gap-3'>
-                        <ServiceStepCheck />
-                        <span>Entregas iterativas com demos frequentes e feedback contínuo.</span>
-                      </li>
-                      <li className='flex gap-3'>
-                        <ServiceStepCheck />
-                        <span>Go-live com monitorização, documentação e handoff para a sua equipe.</span>
-                      </li>
-                    </ul>
-                  </div>
-                  <a
-                    href='#contact'
-                    className='inline-flex w-fit items-center gap-2 text-sm font-semibold text-neutral-600 transition-colors hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-300'
-                  >
-                    Agendar conversa
-                    <svg
-                      className='h-4 w-4 transition-transform group-hover:translate-x-0.5'
-                      fill='none'
-                      viewBox='0 0 24 24'
-                      stroke='currentColor'
-                      strokeWidth={2}
-                      aria-hidden
-                    >
-                      <path strokeLinecap='round' strokeLinejoin='round' d='M17 8l4 4m0 0l-4 4m4-4H3' />
-                    </svg>
+                <div className='hero-actions enter' style={{ '--d': '0.25s' } as React.CSSProperties}>
+                  <a href='#contact' className='btn btn-primary'>
+                    Fale conosco ↗
+                  </a>
+                  <a href='#services' className='btn btn-secondary'>
+                    Conheça os serviços ↓
                   </a>
                 </div>
-              </article>
 
-              <article
-                className='service-card group services-stagger-item flex min-h-[17rem] flex-col rounded-3xl border border-black/[0.08] bg-black/[0.02] transition-all duration-300 hover:border-neutral-500/28 hover:shadow-lg hover:shadow-neutral-500/5 dark:border-white/[0.1] dark:bg-white/[0.03] dark:hover:border-neutral-400/32'
-                style={servicesStagger(370)}
+                <p className='hero-note enter' style={{ '--d': '0.32s' } as React.CSSProperties}>
+                  <b>Web · APIs · Dados · Cloud · UX</b> — do protótipo à produção.
+                </p>
+              </div>
+
+              <div
+                className='demo enter'
+                style={{ '--d': '0.1s' } as React.CSSProperties}
+                role='img'
+                aria-label='Exemplo de uma alteração indo para produção'
               >
-                <div className='flex h-full flex-col justify-between gap-6 p-8 pt-6'>
-                  <div className='service-card-icon-wrap inline-flex rounded-2xl bg-neutral-600/10 p-4 text-neutral-600 ring-1 ring-neutral-500/12 transition duration-300 group-hover:bg-neutral-600/15 dark:bg-neutral-400/12 dark:text-neutral-300 dark:ring-neutral-400/18'>
-                    <IconTablerCloudComputing
-                      className='service-card-icon h-14 w-14 sm:h-16 sm:w-16'
-                      aria-hidden
-                    />
-                  </div>
+                <div className='demo-top'>
+                  <span>01 / Pipeline ao vivo</span>
+                  <span className='sync-live'>● Agora mesmo</span>
+                </div>
+
+                <div className='demo-product' data-step='' style={{ '--s': 0 } as React.CSSProperties}>
+                  <span className='demo-thumb' aria-hidden>
+                    <svg viewBox='0 0 24 24'>
+                      <circle cx='6' cy='6' r='2.5' />
+                      <circle cx='6' cy='18' r='2.5' />
+                      <circle cx='18' cy='8' r='2.5' />
+                      <path d='M6 8.5v7M18 10.5c0 4-6 3-10.2 6' />
+                    </svg>
+                  </span>
                   <div>
-                    <h3 className='text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400'>Cloud &amp; DevOps</h3>
-                    <p className='mt-2 text-xl font-semibold leading-snug'>Infra observável</p>
-                    <p className='mt-3 text-base leading-relaxed text-black/75 dark:text-white/75'>
-                      Contentores, ambientes por estágio, backups e alertas — para dormir descansado quando o tráfego dispara.
-                    </p>
+                    <div className='demo-name'>feat: checkout com Pix</div>
+                    <div className='demo-sku'>main · 4f2a9c1</div>
+                  </div>
+                  <div className='demo-version'>
+                    <span className='demo-version-label'>Versão</span>
+                    <span className='demo-version-value'>
+                      <span className='stock-old'>1.4</span>
+                      1.5
+                    </span>
                   </div>
                 </div>
-              </article>
+
+                <ul className='demo-log'>
+                  <li data-step='' style={{ '--s': 1 } as React.CSSProperties}>
+                    <span className='icon' aria-hidden>
+                      <svg viewBox='0 0 24 24'>
+                        <path d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3' />
+                      </svg>
+                    </span>
+                    Testes automatizados
+                    <span className='meta'>128 passaram</span>
+                  </li>
+                  <li data-step='' style={{ '--s': 2 } as React.CSSProperties}>
+                    <span className='icon' aria-hidden>
+                      <svg viewBox='0 0 24 24'>
+                        <path d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z' />
+                        <circle cx='12' cy='12' r='3' />
+                      </svg>
+                    </span>
+                    Code review aprovado
+                    <span className='meta'>2 revisores</span>
+                  </li>
+                  <li data-step='' style={{ '--s': 3 } as React.CSSProperties}>
+                    <span className='icon' aria-hidden>
+                      <svg viewBox='0 0 24 24'>
+                        <path d='M12 15V3M7 8l5-5 5 5' />
+                        <path d='M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4' />
+                      </svg>
+                    </span>
+                    Deploy concluído
+                    <span className='meta'>1m 42s</span>
+                  </li>
+                </ul>
+
+                <div className='demo-envs' data-step='' style={{ '--s': 4 } as React.CSSProperties}>
+                  <div className='demo-env'>
+                    Homologação
+                    <span className='badge badge-live'>Atualizado</span>
+                  </div>
+                  <div className='demo-env'>
+                    Produção
+                    <span className='badge badge-live'>Atualizado</span>
+                  </div>
+                </div>
+              </div>
             </div>
-          </ServicesReveal>
+
+            <div className='avail enter' style={{ '--d': '0.4s' } as React.CSSProperties}>
+              <div className='avail-group'>
+                <span className='avail-label is-live'>Em todo projeto</span>
+                <span className='avail-value'>Testes · Code review · CI/CD · Monitoramento</span>
+              </div>
+              <div className='avail-group'>
+                <span className='avail-label'>Stack</span>
+                <span className='avail-value'>Next.js · Laravel · Go · Swift</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================== O desafio ===================== */}
+        <section className='section section-light' aria-labelledby='problem-title'>
+          <div className='wrap'>
+            <div className='stock-overview'>
+              <div className='sec-head' data-reveal=''>
+                <span className='kicker'>O desafio</span>
+                <h2 className='sec-title' id='problem-title'>
+                  Software que funciona hoje e continua funcionando amanhã.
+                </h2>
+                <p className='sec-lead'>
+                  Prazos que escorregam, código que ninguém quer tocar e deploys que dão medo. Projetos de
+                  software costumam falhar pelos mesmos motivos — e quase todos são evitáveis.
+                </p>
+              </div>
+
+              <div className='problem' data-reveal=''>
+                <span className='tag'>O problema</span>
+                <div className='math'>
+                  <span>Pressa</span>
+                  <span className='op'>+</span>
+                  <span>código opaco</span>
+                  <span className='op'>=</span>
+                  <span>retrabalho</span>
+                </div>
+                <p>e a conta chega na manutenção.</p>
+              </div>
+            </div>
+
+            <div className='stock-compare'>
+              <div className='cmp' data-reveal=''>
+                <h3>Sem um parceiro técnico</h3>
+                <ul>
+                  {WITHOUT.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className='cmp with' data-reveal=''>
+                <h3>Com a Unscode</h3>
+                <ul>
+                  {WITH.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================== Serviços ===================== */}
+        <section className='section section-mint' id='services' aria-labelledby='services-title'>
+          <div className='wrap'>
+            <div className='sec-head center' data-reveal=''>
+              <span className='kicker'>Serviços</span>
+              <h2 className='sec-title' id='services-title'>
+                Do planejamento ao deploy, com um parceiro técnico alinhado ao seu produto.
+              </h2>
+            </div>
+
+            <div className='features'>
+              {SERVICES.map((service) => (
+                <article key={service.title} className='feature' data-reveal=''>
+                  <span className='glyph' aria-hidden>
+                    <svg viewBox='0 0 24 24'>{service.icon}</svg>
+                  </span>
+                  <h3>{service.title}</h3>
+                  <p>{service.text}</p>
+                </article>
+              ))}
+            </div>
+
+            <ul className='chips' data-reveal='' aria-label='Em todos os projetos'>
+              {EXTRAS.map((extra) => (
+                <li key={extra}>{extra}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ===================== Entrega contínua ===================== */}
+        <section className='section section-light' aria-labelledby='delivery-title'>
+          <div className='wrap two-col'>
+            <div data-reveal=''>
+              <span className='kicker'>Entrega contínua</span>
+              <h2 className='sec-title' id='delivery-title'>
+                Um commit entra. A produção acompanha.
+              </h2>
+              <p className='sec-lead'>
+                Cada alteração passa por testes automatizados, revisão de código e um pipeline de CI/CD antes de
+                chegar aos seus usuários — sem deploys manuais nem sustos na sexta à noite.
+              </p>
+              <Ticks
+                items={[
+                  'Testes automatizados rodam em cada pull request',
+                  'Nenhum merge sem code review',
+                  'Ambientes separados para homologação e produção',
+                  'Monitoramento e alertas desde o primeiro deploy',
+                ]}
+              />
+            </div>
+
+            <div className='stats-grid' data-reveal='' aria-label='Compromissos'>
+              <div className='stat'>
+                <strong>100%</strong>
+                <span>do código revisado antes do merge</span>
+              </div>
+              <div className='stat'>
+                <strong>CI/CD</strong>
+                <span>do primeiro commit ao go-live</span>
+              </div>
+              <div className='stat'>
+                <strong>24/7</strong>
+                <span>monitoramento e alertas</span>
+              </div>
+              <div className='stat'>
+                <strong>0</strong>
+                <span>deploys manuais</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================== Como trabalhamos ===================== */}
+        <section className='section section-sage' id='process' aria-labelledby='process-title'>
+          <div className='wrap'>
+            <div className='sec-head' data-reveal=''>
+              <span className='kicker'>Como trabalhamos</span>
+              <h2 className='sec-title' id='process-title'>
+                Da ideia à produção em quatro etapas
+              </h2>
+            </div>
+
+            <ol className='steps'>
+              {STEPS.map((step) => (
+                <li key={step.title} className='step' data-reveal=''>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ===================== Integrações ===================== */}
+        <section className='section section-dark' id='integrations' aria-labelledby='integrations-title'>
+          <div className='wrap two-col'>
+            <div data-reveal=''>
+              <span className='kicker'>APIs e integrações</span>
+              <h2 className='sec-title' id='integrations-title'>
+                Integrações que aguentam o mundo real.
+              </h2>
+              <p className='sec-lead'>
+                APIs mal documentadas, webhooks duplicados, serviços fora do ar. Desenhamos integrações que
+                continuam funcionando quando o outro lado falha — para que um problema externo não vire um
+                problema seu.
+              </p>
+              <Ticks
+                items={[
+                  'OAuth2 e escopos mínimos para cada sistema conectado',
+                  'Webhooks idempotentes: o mesmo evento nunca é processado duas vezes',
+                  'Filas e retries automáticos quando um serviço externo fica lento ou cai',
+                  'Logs e alertas para saber o que aconteceu — e porquê',
+                ]}
+              />
+            </div>
+
+            <div className='code' data-reveal='' aria-label='Exemplo de um webhook recebido por uma integração'>
+              <div className='code-head' aria-hidden>
+                <i />
+                <i />
+                <i />
+                <span>Webhook de pedido</span>
+              </div>
+              <pre>
+                <code>
+                  <span className='verb'>POST</span> /webhooks/pedidos{'\n'}
+                  <span className='dim'>Idempotency-Key: 7c1e…b42</span>
+                  {'\n'}
+                  <span className='dim'>Content-Type: application/json</span>
+                  {'\n\n'}
+                  {'{ '}
+                  <span className='str'>&quot;pedido&quot;</span>: 1042, <span className='str'>&quot;status&quot;</span>:{' '}
+                  <span className='str'>&quot;pago&quot;</span>
+                  {' }'}
+                </code>
+              </pre>
+              <div className='code-result'>
+                <span className='badge badge-live'>202 Accepted</span>
+                Processado em segundo plano, com retry automático
+              </div>
+              <ul className='scopes' aria-label='Garantias'>
+                <li>idempotência</li>
+                <li>filas</li>
+                <li>retries</li>
+                <li>observabilidade</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================== Stack ===================== */}
+        <section className='section section-light' id='stack' aria-labelledby='stack-title'>
+          <div className='wrap'>
+            <div className='sec-head center' data-reveal=''>
+              <span className='kicker'>Stack</span>
+              <h2 className='sec-title' id='stack-title'>
+                Tecnologias escolhidas pelo problema, não pela moda.
+              </h2>
+              <p className='sec-lead'>
+                Ferramentas maduras, bem documentadas e fáceis de contratar — para que o seu produto não dependa
+                de nós para evoluir.
+              </p>
+            </div>
+
+            <ul className='tech-grid'>
+              {STACK.map((tech) => (
+                <li key={tech.name} className='tech-card' data-reveal=''>
+                  <span className='monogram' aria-hidden>
+                    {tech.initials}
+                  </span>
+                  <span>
+                    <span className='tech-name'>{tech.name}</span>
+                    <span className='tech-area'>{tech.area}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ===================== FAQ ===================== */}
+        <section className='section section-mint' id='faq' aria-labelledby='faq-title'>
+          <div className='wrap faq-grid'>
+            <div className='faq-intro' data-reveal=''>
+              <span className='kicker'>FAQ</span>
+              <h2 className='sec-title' id='faq-title'>
+                Perguntas frequentes
+              </h2>
+              <p className='sec-lead'>Não encontrou o que procurava? Fale com a gente.</p>
+              <a href={`mailto:${CONTACT_EMAIL}`} className='btn btn-dark'>
+                Fale conosco ↗
+              </a>
+            </div>
+
+            <div className='faq'>
+              {FAQS.map((faq, index) => (
+                <details key={faq.question} data-reveal='' open={index === 0}>
+                  <summary>
+                    {faq.question}
+                    <svg viewBox='0 0 24 24' aria-hidden>
+                      <path d='M12 5v14M5 12h14' />
+                    </svg>
+                  </summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ===================== CTA final ===================== */}
+        <section className='section section-mint' id='contact' style={{ paddingTop: 0 }} aria-labelledby='contact-title'>
+          <div className='wrap'>
+            <div className='cta-panel' data-reveal=''>
+              <h2 id='contact-title'>Tem um projeto em mente?</h2>
+              <p>Conte o que você precisa construir. Respondemos com perguntas, ideias e um próximo passo claro.</p>
+              <div className='hero-actions'>
+                <a href={`mailto:${CONTACT_EMAIL}`} className='btn btn-dark'>
+                  Fale conosco
+                  <ArrowIcon />
+                </a>
+                <a href='#services' className='btn btn-outline-dark'>
+                  Conheça os serviços
+                </a>
+              </div>
+              <p className='cta-email'>
+                ou escreva para <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              </p>
+            </div>
+          </div>
         </section>
       </main>
 
-      <footer
-        id='contact'
-        className='container mx-auto mt-24 scroll-mt-24 border-t border-black/[0.08] pt-16 pb-12 dark:border-white/[0.1]'
-      >
-        <div className='grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10'>
-          <div className='lg:col-span-5'>
-            <a
-              href='/'
-              className='inline-block rounded outline-none ring-neutral-500 ring-offset-2 ring-offset-[rgb(var(--background-rgb))] transition-opacity hover:opacity-90 focus-visible:ring-2'
-            >
-              <Unscode className='w-36' aria-hidden />
-              <span className='sr-only'>Unscode — início</span>
-            </a>
-            <p className='mt-5 max-w-sm text-base leading-relaxed text-black/75 dark:text-white/75'>
-              Desenvolvimento de software, UX e infraestrutura em nuvem. Parceria técnica para equipas que precisam lançar com qualidade e escalar com confiança.
-            </p>
-          </div>
-
-          <div className='lg:col-span-3'>
-            <h2 className='text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400'>Navegação</h2>
-            <nav className='mt-4' aria-label='Rodapé'>
-              <ul className='flex list-none flex-col gap-3 text-sm font-medium'>
-                <li>
-                  <a
-                    className='rounded text-black/80 transition-colors hover:text-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 dark:text-white/80 dark:hover:text-neutral-300'
-                    href='/'
-                  >
-                    Início
-                  </a>
+      <footer className='site-footer'>
+        <div className='wrap'>
+          <div className='footer-top'>
+            <div className='footer-brand'>
+              <Unscode aria-hidden />
+              <p>Engenharia de software · Cloud · UX</p>
+            </div>
+            <ul className='footer-links'>
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href}>{link.label}</a>
                 </li>
-                <li>
-                  <a
-                    className='rounded text-black/80 transition-colors hover:text-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 dark:text-white/80 dark:hover:text-neutral-300'
-                    href='#services'
-                  >
-                    Serviços
-                  </a>
-                </li>
-                <li>
-                  <a
-                    className='rounded text-black/80 transition-colors hover:text-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 dark:text-white/80 dark:hover:text-neutral-300'
-                    href='#contact'
-                  >
-                    Contato
-                  </a>
-                </li>
-              </ul>
-            </nav>
-          </div>
-
-          <div className='sm:col-span-2 lg:col-span-4'>
-            <h2
-              id='contact-heading'
-              className='text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400'
-            >
-              Contato
-            </h2>
-            <ul className='mt-4 flex list-none flex-col gap-4 text-sm'>
-              <li>
-                <a
-                  href='mailto:contato@unscode.com'
-                  className='group inline-flex items-start gap-3 rounded-lg text-black/80 transition-colors hover:text-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 dark:text-white/80 dark:hover:text-neutral-300'
-                >
-                  <span
-                    className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-neutral-600/10 text-neutral-600 ring-1 ring-neutral-500/12 dark:bg-neutral-400/12 dark:text-neutral-300 dark:ring-neutral-400/18'
-                    aria-hidden
-                  >
-                    <svg
-                      className='h-4 w-4'
-                      fill='none'
-                      viewBox='0 0 24 24'
-                      stroke='currentColor'
-                      strokeWidth={2}
-                      aria-hidden
-                    >
-                      <path
-                        strokeLinecap='round'
-                        strokeLinejoin='round'
-                        d='M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'
-                      />
-                    </svg>
-                  </span>
-                  <span>
-                    <span className='block font-semibold text-black dark:text-white'>Email</span>
-                    <span className='text-black/70 group-hover:text-neutral-700 dark:text-white/70 dark:group-hover:text-neutral-300'>
-                      contato@unscode.com
-                    </span>
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href='https://unscode.com'
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className='group inline-flex items-start gap-3 rounded-lg text-black/80 transition-colors hover:text-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 dark:text-white/80 dark:hover:text-neutral-300'
-                >
-                  <span className='sr-only'>Abre em nova aba. </span>
-                  <span
-                    className='mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-neutral-600/10 text-neutral-600 ring-1 ring-neutral-500/12 dark:bg-neutral-400/12 dark:text-neutral-300 dark:ring-neutral-400/18'
-                    aria-hidden
-                  >
-                    <svg
-                      className='h-4 w-4'
-                      fill='none'
-                      viewBox='0 0 24 24'
-                      stroke='currentColor'
-                      strokeWidth={2}
-                      aria-hidden
-                    >
-                      <path
-                        strokeLinecap='round'
-                        strokeLinejoin='round'
-                        d='M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9'
-                      />
-                    </svg>
-                  </span>
-                  <span>
-                    <span className='block font-semibold text-black dark:text-white'>Web</span>
-                    <span className='text-black/70 group-hover:text-neutral-700 dark:text-white/70 dark:group-hover:text-neutral-300'>
-                      unscode.com
-                    </span>
-                  </span>
-                </a>
-              </li>
+              ))}
             </ul>
           </div>
-        </div>
-
-        <div className='mt-14 flex flex-col gap-3 border-t border-black/[0.06] pt-8 text-sm text-black/55 dark:border-white/[0.08] dark:text-white/55 sm:flex-row sm:items-center sm:justify-between'>
-          <p>© {new Date().getFullYear()} Unscode. Todos os direitos reservados.</p>
-          <p className='text-black/45 dark:text-white/45'>Engenharia de software · Cloud · UX</p>
+          <p className='footer-bottom'>&copy; {new Date().getFullYear()} Unscode. Todos os direitos reservados.</p>
         </div>
       </footer>
+
+      <ScrollReveal />
     </>
   )
 }
