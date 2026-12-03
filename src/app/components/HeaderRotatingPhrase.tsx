@@ -29,7 +29,7 @@ export function HeaderRotatingPhrase() {
   return (
     <span className='hero-phrase'>
       <span key={text} className='hero_phrase_anim inline-block'>
-        {text}
+        <span className='hero-phrase-text'>{text}</span>
         <span className='hero-phrase-rule' aria-hidden />
       </span>
     </span>

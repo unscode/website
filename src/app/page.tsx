@@ -2,6 +2,7 @@ import React from 'react'
 import Unscode from './components/icons/Unscode'
 import { HeaderRotatingPhrase } from './components/HeaderRotatingPhrase'
 import { NAV_LINKS } from './components/navLinks'
+import { HeroUntangle } from './components/HeroUntangle'
 import { ScrollReveal } from './components/ScrollReveal'
 import { SiteHeader } from './components/SiteHeader'
 
@@ -182,123 +183,48 @@ export default function Home() {
       <main id='main-content' tabIndex={-1}>
         {/* ===================== Hero ===================== */}
         <section className='hero' aria-labelledby='hero-title'>
+          <div className='hero-bg' aria-hidden />
+
           <div className='wrap'>
-            <div className='hero-grid'>
-              <div>
-                <span className='pill enter' style={{ '--d': '0.03s' } as React.CSSProperties}>
-                  <i aria-hidden />
-                  Desenvolvimento de software
+            <div className='hero-copy'>
+              <span className='pill enter' style={{ '--d': '0.03s' } as React.CSSProperties}>
+                <i aria-hidden />
+                Desenvolvimento de software
+              </span>
+
+              <h1 id='hero-title' className='enter' style={{ '--d': '0.08s' } as React.CSSProperties}>
+                <span className='sr-only'>
+                  Unscode — criamos produtos digitais, aplicações na nuvem, software sob medida e integrações
+                  robustas.
                 </span>
+                <span aria-hidden>Criamos</span>
+                <span aria-hidden>
+                  <HeaderRotatingPhrase />
+                </span>
+              </h1>
 
-                <h1 id='hero-title' className='enter' style={{ '--d': '0.08s' } as React.CSSProperties}>
-                  <span className='sr-only'>
-                    Unscode — criamos produtos digitais, aplicações na nuvem, software sob medida e integrações
-                    robustas.
-                  </span>
-                  <span aria-hidden>Criamos</span>
-                  <span aria-hidden>
-                    <HeaderRotatingPhrase />
-                  </span>
-                </h1>
+              <p className='hero-lead enter' style={{ '--d': '0.17s' } as React.CSSProperties}>
+                Arquitetura clara, código legível e entregas frequentes — do protótipo à nuvem, com engenharia,
+                clareza e parceria de longo prazo.
+              </p>
 
-                <p className='hero-lead enter' style={{ '--d': '0.17s' } as React.CSSProperties}>
-                  Arquitetura clara, código legível e entregas frequentes — do protótipo à nuvem, com engenharia,
-                  clareza e parceria de longo prazo.
-                </p>
-
-                <div className='hero-actions enter' style={{ '--d': '0.25s' } as React.CSSProperties}>
-                  <a href='#contact' className='btn btn-primary'>
-                    Fale conosco ↗
-                  </a>
-                  <a href='#services' className='btn btn-secondary'>
-                    Conheça os serviços ↓
-                  </a>
-                </div>
-
-                <p className='hero-note enter' style={{ '--d': '0.32s' } as React.CSSProperties}>
-                  <b>Web · APIs · Dados · Cloud · UX</b> — do protótipo à produção.
-                </p>
-              </div>
-
-              <div
-                className='demo enter'
-                style={{ '--d': '0.1s' } as React.CSSProperties}
-                role='img'
-                aria-label='Exemplo de uma alteração indo para produção'
-              >
-                <div className='demo-top'>
-                  <span>01 / Pipeline ao vivo</span>
-                  <span className='sync-live'>● Agora mesmo</span>
-                </div>
-
-                <div className='demo-product' data-step='' style={{ '--s': 0 } as React.CSSProperties}>
-                  <span className='demo-thumb' aria-hidden>
-                    <svg viewBox='0 0 24 24'>
-                      <circle cx='6' cy='6' r='2.5' />
-                      <circle cx='6' cy='18' r='2.5' />
-                      <circle cx='18' cy='8' r='2.5' />
-                      <path d='M6 8.5v7M18 10.5c0 4-6 3-10.2 6' />
-                    </svg>
-                  </span>
-                  <div>
-                    <div className='demo-name'>feat: checkout com Pix</div>
-                    <div className='demo-sku'>main · 4f2a9c1</div>
-                  </div>
-                  <div className='demo-version'>
-                    <span className='demo-version-label'>Versão</span>
-                    <span className='demo-version-value'>
-                      <span className='stock-old'>1.4</span>
-                      1.5
-                    </span>
-                  </div>
-                </div>
-
-                <ul className='demo-log'>
-                  <li data-step='' style={{ '--s': 1 } as React.CSSProperties}>
-                    <span className='icon' aria-hidden>
-                      <svg viewBox='0 0 24 24'>
-                        <path d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3' />
-                      </svg>
-                    </span>
-                    Testes automatizados
-                    <span className='meta'>128 passaram</span>
-                  </li>
-                  <li data-step='' style={{ '--s': 2 } as React.CSSProperties}>
-                    <span className='icon' aria-hidden>
-                      <svg viewBox='0 0 24 24'>
-                        <path d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z' />
-                        <circle cx='12' cy='12' r='3' />
-                      </svg>
-                    </span>
-                    Code review aprovado
-                    <span className='meta'>2 revisores</span>
-                  </li>
-                  <li data-step='' style={{ '--s': 3 } as React.CSSProperties}>
-                    <span className='icon' aria-hidden>
-                      <svg viewBox='0 0 24 24'>
-                        <path d='M12 15V3M7 8l5-5 5 5' />
-                        <path d='M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4' />
-                      </svg>
-                    </span>
-                    Deploy concluído
-                    <span className='meta'>1m 42s</span>
-                  </li>
-                </ul>
-
-                <div className='demo-envs' data-step='' style={{ '--s': 4 } as React.CSSProperties}>
-                  <div className='demo-env'>
-                    Homologação
-                    <span className='badge badge-live'>Atualizado</span>
-                  </div>
-                  <div className='demo-env'>
-                    Produção
-                    <span className='badge badge-live'>Atualizado</span>
-                  </div>
-                </div>
+              <div className='hero-actions enter' style={{ '--d': '0.25s' } as React.CSSProperties}>
+                <a href='#contact' className='btn btn-primary'>
+                  Fale conosco ↗
+                </a>
+                <a href='#services' className='btn btn-ghost'>
+                  Conheça os serviços ↓
+                </a>
               </div>
             </div>
+          </div>
 
-            <div className='avail enter' style={{ '--d': '0.4s' } as React.CSSProperties}>
+          <div className='hero-flow enter' style={{ '--d': '0.35s' } as React.CSSProperties}>
+            <HeroUntangle />
+          </div>
+
+          <div className='wrap'>
+            <div className='avail enter' style={{ '--d': '0.5s' } as React.CSSProperties}>
               <div className='avail-group'>
                 <span className='avail-label is-live'>Em todo projeto</span>
                 <span className='avail-value'>Testes · Code review · CI/CD · Monitoramento</span>
@@ -412,22 +338,80 @@ export default function Home() {
               />
             </div>
 
-            <div className='stats-grid' data-reveal='' aria-label='Compromissos'>
-              <div className='stat'>
-                <strong>100%</strong>
-                <span>do código revisado antes do merge</span>
+            <div
+              className='demo'
+              data-reveal=''
+              role='img'
+              aria-label='Exemplo de uma alteração indo para produção'
+            >
+              <div className='demo-top'>
+                <span>01 / Pipeline ao vivo</span>
+                <span className='sync-live'>● Agora mesmo</span>
               </div>
-              <div className='stat'>
-                <strong>CI/CD</strong>
-                <span>do primeiro commit ao go-live</span>
+
+              <div className='demo-product' data-step='' style={{ '--s': 0 } as React.CSSProperties}>
+                <span className='demo-thumb' aria-hidden>
+                  <svg viewBox='0 0 24 24'>
+                    <circle cx='6' cy='6' r='2.5' />
+                    <circle cx='6' cy='18' r='2.5' />
+                    <circle cx='18' cy='8' r='2.5' />
+                    <path d='M6 8.5v7M18 10.5c0 4-6 3-10.2 6' />
+                  </svg>
+                </span>
+                <div>
+                  <div className='demo-name'>feat: checkout com Pix</div>
+                  <div className='demo-sku'>main · 4f2a9c1</div>
+                </div>
+                <div className='demo-version'>
+                  <span className='demo-version-label'>Versão</span>
+                  <span className='demo-version-value'>
+                    <span className='stock-old'>1.4</span>
+                    1.5
+                  </span>
+                </div>
               </div>
-              <div className='stat'>
-                <strong>24/7</strong>
-                <span>monitoramento e alertas</span>
-              </div>
-              <div className='stat'>
-                <strong>0</strong>
-                <span>deploys manuais</span>
+
+              <ul className='demo-log'>
+                <li data-step='' style={{ '--s': 1 } as React.CSSProperties}>
+                  <span className='icon' aria-hidden>
+                    <svg viewBox='0 0 24 24'>
+                      <path d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3' />
+                    </svg>
+                  </span>
+                  Testes automatizados
+                  <span className='meta'>128 passaram</span>
+                </li>
+                <li data-step='' style={{ '--s': 2 } as React.CSSProperties}>
+                  <span className='icon' aria-hidden>
+                    <svg viewBox='0 0 24 24'>
+                      <path d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z' />
+                      <circle cx='12' cy='12' r='3' />
+                    </svg>
+                  </span>
+                  Code review aprovado
+                  <span className='meta'>2 revisores</span>
+                </li>
+                <li data-step='' style={{ '--s': 3 } as React.CSSProperties}>
+                  <span className='icon' aria-hidden>
+                    <svg viewBox='0 0 24 24'>
+                      <path d='M12 15V3M7 8l5-5 5 5' />
+                      <path d='M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4' />
+                    </svg>
+                  </span>
+                  Deploy concluído
+                  <span className='meta'>1m 42s</span>
+                </li>
+              </ul>
+
+              <div className='demo-envs' data-step='' style={{ '--s': 4 } as React.CSSProperties}>
+                <div className='demo-env'>
+                  Homologação
+                  <span className='badge badge-live'>Atualizado</span>
+                </div>
+                <div className='demo-env'>
+                  Produção
+                  <span className='badge badge-live'>Atualizado</span>
+                </div>
               </div>
             </div>
           </div>
@@ -451,6 +435,25 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+
+            <div className='stats-grid is-strip' data-reveal='' aria-label='Compromissos'>
+              <div className='stat'>
+                <strong>100%</strong>
+                <span>do código revisado antes do merge</span>
+              </div>
+              <div className='stat'>
+                <strong>CI/CD</strong>
+                <span>do primeiro commit ao go-live</span>
+              </div>
+              <div className='stat'>
+                <strong>24/7</strong>
+                <span>monitoramento e alertas</span>
+              </div>
+              <div className='stat'>
+                <strong>0</strong>
+                <span>deploys manuais</span>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -578,11 +581,11 @@ export default function Home() {
               <h2 id='contact-title'>Tem um projeto em mente?</h2>
               <p>Conte o que você precisa construir. Respondemos com perguntas, ideias e um próximo passo claro.</p>
               <div className='hero-actions'>
-                <a href={`mailto:${CONTACT_EMAIL}`} className='btn btn-dark'>
+                <a href={`mailto:${CONTACT_EMAIL}`} className='btn btn-primary'>
                   Fale conosco
                   <ArrowIcon />
                 </a>
-                <a href='#services' className='btn btn-outline-dark'>
+                <a href='#services' className='btn btn-ghost'>
                   Conheça os serviços
                 </a>
               </div>
