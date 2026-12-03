@@ -11,7 +11,7 @@ Marketing / landing site for **Unscode** (software development). Default UI lang
 
 - **Next.js** (App Router) under `src/app/`
 - **React 18** and **TypeScript** (`strict` in `tsconfig.json`)
-- **Tailwind CSS** for styling (`tailwind.config.js`, `globals.css`)
+- **Styling:** design tokens and component classes in `src/app/globals.css` (palette from the logo, light/dark themes); Tailwind CSS utilities are available for small tweaks
 - Path alias: `@/*` → `./src/*` (prefer `@/` for imports from `src`)
 
 ## Repository layout
@@ -24,4 +24,5 @@ Marketing / landing site for **Unscode** (software development). Default UI lang
 
 - Keep edits scoped to the task; avoid unrelated refactors or new docs unless requested.
 - Follow patterns already in the file you touch (quotes, component style, Tailwind class style).
-- Run `npm run lint` after substantive changes when relevant.
+- Run `tsc --noEmit` (and `docker compose build` for bigger changes) after substantive changes — via Docker (see `docker-only.mdc`). `npm run lint` is broken on Next 16 until it moves to the ESLint CLI.
+- Git branches, commits and PRs: follow `follow-git-skills.mdc`.
