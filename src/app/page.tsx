@@ -5,8 +5,9 @@ import { NAV_LINKS } from './components/navLinks'
 import { HeroUntangle } from './components/HeroUntangle'
 import { ScrollReveal } from './components/ScrollReveal'
 import { SiteHeader } from './components/SiteHeader'
+import { SITE } from './site'
 
-const CONTACT_EMAIL = 'contato@unscode.com'
+const CONTACT_EMAIL = SITE.email
 
 function ArrowIcon() {
   return (
@@ -175,9 +176,65 @@ const WITH = [
   'Documentação e handoff para a sua equipe',
 ] as const
 
+function StructuredData() {
+  const organizationId = `${SITE.url}/#organization`
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ProfessionalService',
+        '@id': organizationId,
+        name: SITE.name,
+        url: SITE.url,
+        logo: `${SITE.url}/icon-512.png`,
+        image: `${SITE.url}/opengraph-image.png`,
+        email: SITE.email,
+        description: SITE.description,
+        areaServed: 'BR',
+        knowsLanguage: 'pt-BR',
+        knowsAbout: SITE.keywords,
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Serviços',
+          itemListElement: SERVICES.map((service) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: service.title, description: service.text },
+          })),
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE.url}/#website`,
+        url: SITE.url,
+        name: SITE.name,
+        inLanguage: 'pt-BR',
+        publisher: { '@id': organizationId },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE.url}/#faq`,
+        inLanguage: 'pt-BR',
+        mainEntity: FAQS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      },
+    ],
+  }
+
+  return (
+    <script
+      type='application/ld+json'
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
+    />
+  )
+}
+
 export default function Home() {
   return (
     <>
+      <StructuredData />
       <SiteHeader />
 
       <main id='main-content' tabIndex={-1}>
