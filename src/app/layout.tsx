@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { IBM_Plex_Mono, Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
+import { GoogleTagManagerNoScript, GoogleTagManagerScript } from './components/GoogleTagManager'
 import { SITE } from './site'
 
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-inter' })
@@ -80,12 +81,14 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
       </head>
       <body>
+        <GoogleTagManagerNoScript gtmId={SITE.gtmId} />
         <a href="#main-content" className="skip-link">
           Pular para o conteúdo principal
         </a>
         {children}
         <Analytics />
         <SpeedInsights />
+        <GoogleTagManagerScript gtmId={SITE.gtmId} />
       </body>
     </html>
   )

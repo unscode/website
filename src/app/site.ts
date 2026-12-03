@@ -23,4 +23,6 @@ export const SITE = {
     'Laravel',
   ],
   themeColor: '#141118',
+  /** Container do Google Tag Manager (o GA4 é configurado dentro dele). */
+  gtmId: 'GTM-PPCT2T73',
 } as const
