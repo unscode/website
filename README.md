@@ -19,13 +19,24 @@ Site institucional da [Unscode](https://unscode.com) — desenvolvimento de soft
 - **Tokens:** todos em `:root` / `html.dark` no `src/app/globals.css` (`--w-base`, `--w-accent`, `--w-surface-*`, `--w-ink`…). Mude as cores ali, não nos componentes.
 - **Tema:** `system` / claro / escuro, salvo no `localStorage` e aplicado antes da hidratação (script em `layout.tsx`).
 - **Hero:** ilustração SVG animada (`HeroUntangle.tsx`) — fios soltos entram no núcleo `</>` e saem organizados até Web, APIs, Dados, Cloud e UX.
+- **Ícones e imagem social:** gerados a partir do símbolo da logo (`scripts/brand-assets/mark.svg`) — favicon, `icon.svg`, `apple-icon.png`, ícones do manifest e `opengraph-image.png`. Para regenerar:
+
+  ```bash
+  docker run --rm -v "$PWD":/w -w /w mcr.microsoft.com/playwright/python:v1.49.0-jammy \
+    bash -c "pip install -q playwright==1.49.0 && python scripts/brand-assets/generate.py"
+  ```
+
+- **SEO:** metadata (Open Graph, Twitter, canonical) em `layout.tsx`, dados do site em `site.ts`, `robots.ts`, `sitemap.ts`, `manifest.ts` e JSON-LD (`ProfessionalService`, `WebSite`, `FAQPage`) no `page.tsx`.
 - **Acessibilidade:** link "pular para o conteúdo", foco visível, `aria-*` nas ilustrações e respeito a `prefers-reduced-motion`.
 
 ## 🗂️ Estrutura
 
 ```text
 src/app/
-├── layout.tsx            # fontes, metadata, tema, Analytics
+├── layout.tsx            # fontes, metadata/SEO, tema, Analytics
+├── site.ts               # nome, URL, descrição e palavras-chave do site
+├── robots.ts · sitemap.ts · manifest.ts
+├── favicon.ico · icon.svg · apple-icon.png · opengraph-image.png
 ├── page.tsx              # landing: hero → desafio → serviços → entrega → processo → integrações → stack → FAQ → contato
 ├── globals.css           # tokens de design e estilos das secções
 └── components/
