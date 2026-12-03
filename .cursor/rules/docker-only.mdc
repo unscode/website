@@ -1,0 +1,37 @@
+---
+description: Run Node, npm, and Next.js via Docker — no local Node
+alwaysApply: true
+---
+
+# Docker-only Node environment
+
+Node.js is **not** installed on this machine. Never run `node`, `npm`, `npx`, or `next` directly on the host.
+
+Use the `node:22-alpine` image (the same one as the `Dockerfile`) with the project mounted, or Docker Compose for the production-like build.
+
+## Commands
+
+```bash
+# Install dependencies
+docker run --rm -v "$PWD":/app -w /app node:22-alpine npm ci
+
+# Type check
+docker run --rm -v "$PWD":/app -w /app node:22-alpine node node_modules/typescript/bin/tsc --noEmit -p .
+
+# Dev server with hot reload (http://localhost:3000)
+docker run --rm -it -p 3000:3000 -v "$PWD":/app -w /app node:22-alpine npm run dev -- -H 0.0.0.0
+
+# Production build + run (standalone image)
+docker compose up -d --build
+docker compose logs -f web
+```
+
+## Do not
+
+- Run `npm ...`, `npx ...`, or `node ...` on the host
+- Assume a local Node version, global packages, or npm cache exist
+
+## Do
+
+- Use `docker compose up -d --build` to validate the production build (`output: "standalone"`)
+- Keep `node_modules` installed from inside the container when native binaries matter (e.g. Next's SWC)
