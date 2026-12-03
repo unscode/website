@@ -1,7 +1,7 @@
 /** Dados do site usados em metadata, sitemap, manifest e JSON-LD. */
 export const SITE = {
   name: 'Unscode',
-  url: 'https://unscode.com',
+  url: 'https://www.unscode.com',
   email: 'contato@unscode.com',
   locale: 'pt_BR',
   title: 'Unscode — Desenvolvimento de software sob medida',
@@ -23,4 +23,6 @@ export const SITE = {
     'Laravel',
   ],
   themeColor: '#141118',
+  /** Container do Google Tag Manager (o GA4 é configurado dentro dele). */
+  gtmId: 'GTM-PPCT2T73',
 } as const

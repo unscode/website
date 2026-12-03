@@ -1,6 +1,6 @@
 # 🌐 Unscode website
 
-Site institucional da [Unscode](https://unscode.com) — desenvolvimento de software: aplicações web, APIs e integrações, dados, cloud e UX. Uma landing page única, em português (`lang="pt-br"`), com temas claro e escuro.
+Site institucional da [Unscode](https://www.unscode.com) — desenvolvimento de software: aplicações web, APIs e integrações, dados, cloud e UX. Uma landing page única, em português (`lang="pt-BR"`), com temas claro e escuro.
 
 ## 🧰 Stack
 
@@ -11,6 +11,7 @@ Site institucional da [Unscode](https://unscode.com) — desenvolvimento de soft
 | 🎨 | CSS próprio + Tailwind CSS 3 | Tokens e componentes em `globals.css`; utilitários do Tailwind para ajustes pontuais |
 | 🔤 | `next/font` — Inter e IBM Plex Mono | Texto e trechos de código |
 | 📈 | Vercel Analytics + Speed Insights | Métricas de uso e de performance |
+| 🏷️ | Google Tag Manager (`GTM-PPCT2T73`) | Carrega o Google Analytics 4 e outras tags; só em produção (fora do dev e dos previews da Vercel) |
 | 🐳 | Docker (`node:22-alpine`, ARM64) | Build e execução de produção |
 
 ## 🎨 Design
@@ -34,13 +35,14 @@ Site institucional da [Unscode](https://unscode.com) — desenvolvimento de soft
 ```text
 src/app/
 ├── layout.tsx            # fontes, metadata/SEO, tema, Analytics
-├── site.ts               # nome, URL, descrição e palavras-chave do site
+├── site.ts               # nome, URL, descrição, palavras-chave e ID do GTM
 ├── robots.ts · sitemap.ts · manifest.ts
 ├── favicon.ico · icon.svg · apple-icon.png · opengraph-image.png
 ├── page.tsx              # landing: hero → desafio → serviços → entrega → processo → integrações → stack → FAQ → contato
 ├── globals.css           # tokens de design e estilos das secções
 └── components/
     ├── SiteHeader.tsx    # header fixo + menu mobile
+    ├── GoogleTagManager.tsx # script + noscript do GTM (só em produção)
     ├── HeroUntangle.tsx  # ilustração animada do hero
     ├── HeaderRotatingPhrase.tsx
     ├── ThemeToggle.tsx
@@ -105,4 +107,5 @@ As regras para Claude Code, Cursor e afins estão em [`AGENTS.md`](AGENTS.md) (o
 ## ☁️ Deploy
 
 - ▲ **Vercel:** cada PR ganha um deploy de preview (check *Vercel* no PR); produção sai da `main`.
+- 🌍 **Domínio:** o canônico é `https://www.unscode.com` (`SITE.url` em `src/app/site.ts`); `unscode.com` redireciona para ele.
 - 🐳 **Docker:** `docker compose up -d --build` sobe a imagem standalone (`unscode-website:arm64`) na porta `3000`, com healthcheck.
