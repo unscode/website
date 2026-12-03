@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&family=IBM+Plex+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden;
+    font-family: Inter, sans-serif; color: #fbf8f9;
+    background:
+      radial-gradient(700px 380px at 82% -10%, rgba(252, 64, 85, 0.28), transparent 70%),
+      radial-gradient(520px 300px at 10% 110%, rgba(255, 150, 64, 0.14), transparent 70%),
+      radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px) 0 0 / 22px 22px,
+      #141118;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 72px 80px;
+  }
+  body::before {
+    content: ''; position: absolute; inset: 0 0 auto; height: 6px;
+    background: linear-gradient(100deg, #ff9640, #fc4055 55%, #e31587);
+  }
+  .brand { display: flex; align-items: center; gap: 18px; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; }
+  .brand img { width: 64px; height: 64px; }
+  h1 { font-size: 76px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; max-width: 900px; }
+  h1 span {
+    background: linear-gradient(100deg, #ff9640, #fc4055 55%, #e31587);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .foot { display: flex; justify-content: space-between; align-items: center; color: #bfb3bb; font-size: 26px; font-weight: 500; }
+  .foot code { font-family: 'IBM Plex Mono', monospace; color: #ff8a6b; font-size: 24px; }
+</style>
+</head>
+<body>
+  <div class="brand"><img src="{{MARK}}" alt="">unscode</div>
+  <h1>Desenvolvimento de software, <span>do protótipo à produção.</span></h1>
+  <div class="foot">
+    <span>Web · APIs · Dados · Cloud · UX</span>
+    <code>unscode.com</code>
+  </div>
+</body>
+</html>
