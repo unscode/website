@@ -7,22 +7,6 @@ import { SiteHeader } from './components/SiteHeader'
 
 const CONTACT_EMAIL = 'contato@unscode.com'
 
-function CheckIcon() {
-  return (
-    <svg viewBox='0 0 24 24' aria-hidden>
-      <path d='M20 6 9 17l-5-5' />
-    </svg>
-  )
-}
-
-function CrossIcon() {
-  return (
-    <svg viewBox='0 0 24 24' aria-hidden>
-      <path d='M18 6 6 18M6 6l12 12' />
-    </svg>
-  )
-}
-
 function ArrowIcon() {
   return (
     <svg viewBox='0 0 24 24' aria-hidden>
@@ -31,14 +15,11 @@ function ArrowIcon() {
   )
 }
 
-function Checklist({ items }: { items: readonly string[] }) {
+function Ticks({ items }: { items: readonly string[] }) {
   return (
-    <ul className='checklist'>
+    <ul className='ticks'>
       {items.map((item) => (
-        <li key={item}>
-          <CheckIcon />
-          {item}
-        </li>
+        <li key={item}>{item}</li>
       ))}
     </ul>
   )
@@ -178,102 +159,250 @@ const FAQS = [
   },
 ] as const
 
+
+const WITHOUT = [
+  'Entregas grandes e raras, sem visibilidade do progresso',
+  'Código sem testes que ninguém tem coragem de mudar',
+  'Deploys manuais e infraestrutura frágil',
+  'Conhecimento preso na cabeça de quem escreveu',
+] as const
+
+const WITH = [
+  'Entregas iterativas, com demos frequentes e feedback contínuo',
+  'Código legível, testado e revisado antes de cada merge',
+  'CI/CD, ambientes por estágio, backups e alertas',
+  'Documentação e handoff para a sua equipe',
+] as const
+
 export default function Home() {
   return (
     <>
       <SiteHeader />
 
       <main id='main-content' tabIndex={-1}>
+        {/* ===================== Hero ===================== */}
         <section className='hero' aria-labelledby='hero-title'>
-          <div className='brand'>
-            <span className='eyebrow'>
-              <span className='live' aria-hidden />
-              Desenvolvimento de software
-            </span>
+          <div className='wrap'>
+            <div className='hero-grid'>
+              <div>
+                <span className='pill enter' style={{ '--d': '0.03s' } as React.CSSProperties}>
+                  <i aria-hidden />
+                  Desenvolvimento de software
+                </span>
 
-            <svg className='mark' viewBox='0 0 880 220' aria-hidden>
-              <defs>
-                <radialGradient id='glow' cx='50%' cy='50%' r='50%'>
-                  <stop offset='0%' style={{ stopColor: 'var(--accent-soft)', stopOpacity: 0.4 }} />
-                  <stop offset='100%' style={{ stopColor: 'var(--accent-soft)', stopOpacity: 0 }} />
-                </radialGradient>
-                <linearGradient id='tag-gradient' x1='0' y1='0' x2='1' y2='1'>
-                  <stop offset='0%' stopColor='#ff9640' />
-                  <stop offset='60%' stopColor='#fc4055' />
-                  <stop offset='100%' stopColor='#e31587' />
-                </linearGradient>
-              </defs>
+                <h1 id='hero-title' className='enter' style={{ '--d': '0.08s' } as React.CSSProperties}>
+                  <span className='sr-only'>
+                    Unscode — criamos produtos digitais, aplicações na nuvem, software sob medida e integrações
+                    robustas.
+                  </span>
+                  <span aria-hidden>Criamos</span>
+                  <span aria-hidden>
+                    <HeaderRotatingPhrase />
+                  </span>
+                </h1>
 
-              <ellipse cx='440' cy='110' rx='280' ry='78' fill='url(#glow)' />
+                <p className='hero-lead enter' style={{ '--d': '0.17s' } as React.CSSProperties}>
+                  Arquitetura clara, código legível e entregas frequentes — do protótipo à nuvem, com engenharia,
+                  clareza e parceria de longo prazo.
+                </p>
 
-              <path className='mesh' d='M70 48 C150 28, 210 108, 290 78' />
-              <path className='mesh reverse' d='M95 176 C180 205, 250 130, 335 155' />
-              <path className='mesh' d='M810 42 C730 22, 690 110, 615 75' />
-              <path className='mesh reverse' d='M825 170 C745 210, 680 125, 600 150' />
-              <path className='mesh' d='M70 48 L95 176' />
-              <path className='mesh reverse' d='M810 42 L825 170' />
+                <div className='hero-actions enter' style={{ '--d': '0.25s' } as React.CSSProperties}>
+                  <a href='#contact' className='btn btn-primary'>
+                    Fale conosco ↗
+                  </a>
+                  <a href='#services' className='btn btn-secondary'>
+                    Conheça os serviços ↓
+                  </a>
+                </div>
 
-              <circle className='node n1' cx='70' cy='48' r='5.5' />
-              <circle className='node n2' cx='95' cy='176' r='4.5' />
-              <circle className='node n3' cx='290' cy='78' r='4' />
-              <circle className='node n4' cx='335' cy='155' r='4' />
-              <circle className='node n5' cx='615' cy='75' r='4' />
-              <circle className='node n6' cx='810' cy='42' r='5.5' />
-              <circle className='node n4' cx='600' cy='150' r='4' />
-              <circle className='node n5' cx='825' cy='170' r='4.5' />
+                <p className='hero-note enter' style={{ '--d': '0.32s' } as React.CSSProperties}>
+                  <b>Web · APIs · Dados · Cloud · UX</b> — do protótipo à produção.
+                </p>
+              </div>
 
-              <circle className='pulse' cx='70' cy='48' r='5.5' />
-              <circle className='pulse late' cx='810' cy='42' r='5.5' />
+              <div
+                className='demo enter'
+                style={{ '--d': '0.1s' } as React.CSSProperties}
+                role='img'
+                aria-label='Exemplo de uma alteração indo para produção'
+              >
+                <div className='demo-top'>
+                  <span>01 / Pipeline ao vivo</span>
+                  <span className='sync-live'>● Agora mesmo</span>
+                </div>
 
-              <path className='tag left' d='M205 55 L145 110 L205 165' />
-              <path className='tag right' d='M675 55 L735 110 L675 165' />
-            </svg>
+                <div className='demo-product' data-step='' style={{ '--s': 0 } as React.CSSProperties}>
+                  <span className='demo-thumb' aria-hidden>
+                    <svg viewBox='0 0 24 24'>
+                      <circle cx='6' cy='6' r='2.5' />
+                      <circle cx='6' cy='18' r='2.5' />
+                      <circle cx='18' cy='8' r='2.5' />
+                      <path d='M6 8.5v7M18 10.5c0 4-6 3-10.2 6' />
+                    </svg>
+                  </span>
+                  <div>
+                    <div className='demo-name'>feat: checkout com Pix</div>
+                    <div className='demo-sku'>main · 4f2a9c1</div>
+                  </div>
+                  <div className='demo-version'>
+                    <span className='demo-version-label'>Versão</span>
+                    <span className='demo-version-value'>
+                      <span className='stock-old'>1.4</span>
+                      1.5
+                    </span>
+                  </div>
+                </div>
 
-            <h1 className='wordmark' id='hero-title'>
-              Unscode<span className='dot' aria-hidden />
-            </h1>
+                <ul className='demo-log'>
+                  <li data-step='' style={{ '--s': 1 } as React.CSSProperties}>
+                    <span className='icon' aria-hidden>
+                      <svg viewBox='0 0 24 24'>
+                        <path d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3' />
+                      </svg>
+                    </span>
+                    Testes automatizados
+                    <span className='meta'>128 passaram</span>
+                  </li>
+                  <li data-step='' style={{ '--s': 2 } as React.CSSProperties}>
+                    <span className='icon' aria-hidden>
+                      <svg viewBox='0 0 24 24'>
+                        <path d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z' />
+                        <circle cx='12' cy='12' r='3' />
+                      </svg>
+                    </span>
+                    Code review aprovado
+                    <span className='meta'>2 revisores</span>
+                  </li>
+                  <li data-step='' style={{ '--s': 3 } as React.CSSProperties}>
+                    <span className='icon' aria-hidden>
+                      <svg viewBox='0 0 24 24'>
+                        <path d='M12 15V3M7 8l5-5 5 5' />
+                        <path d='M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4' />
+                      </svg>
+                    </span>
+                    Deploy concluído
+                    <span className='meta'>1m 42s</span>
+                  </li>
+                </ul>
 
-            <p className='tagline'>
-              <span className='sr-only'>
-                Criamos produtos digitais, aplicações na nuvem, software sob medida e integrações robustas.
-              </span>
-              <span aria-hidden>
-                Criamos <HeaderRotatingPhrase />
-              </span>
-            </p>
-
-            <p className='lead'>
-              Arquitetura clara, código legível e entregas frequentes — do protótipo à nuvem, com engenharia,
-              clareza e parceria de longo prazo.
-            </p>
-
-            <div className='hero-actions'>
-              <a href='#contact' className='btn btn-primary btn-lg'>
-                Fale conosco
-                <ArrowIcon />
-              </a>
-              <a href='#services' className='btn btn-ghost btn-lg'>
-                Conheça os serviços
-              </a>
+                <div className='demo-envs' data-step='' style={{ '--s': 4 } as React.CSSProperties}>
+                  <div className='demo-env'>
+                    Homologação
+                    <span className='badge badge-live'>Atualizado</span>
+                  </div>
+                  <div className='demo-env'>
+                    Produção
+                    <span className='badge badge-live'>Atualizado</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <p className='hero-note'>Web · APIs · Dados · Cloud · UX</p>
+            <div className='avail enter' style={{ '--d': '0.4s' } as React.CSSProperties}>
+              <div className='avail-group'>
+                <span className='avail-label is-live'>Em todo projeto</span>
+                <span className='avail-value'>Testes · Code review · CI/CD · Monitoramento</span>
+              </div>
+              <div className='avail-group'>
+                <span className='avail-label'>Stack</span>
+                <span className='avail-value'>Next.js · Laravel · Go · Swift</span>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className='section demo-section' aria-labelledby='demo-title'>
-          <div className='container demo-grid'>
+        {/* ===================== O desafio ===================== */}
+        <section className='section section-light' aria-labelledby='problem-title'>
+          <div className='wrap'>
+            <div className='stock-overview'>
+              <div className='sec-head' data-reveal=''>
+                <span className='kicker'>O desafio</span>
+                <h2 className='sec-title' id='problem-title'>
+                  Software que funciona hoje e continua funcionando amanhã.
+                </h2>
+                <p className='sec-lead'>
+                  Prazos que escorregam, código que ninguém quer tocar e deploys que dão medo. Projetos de
+                  software costumam falhar pelos mesmos motivos — e quase todos são evitáveis.
+                </p>
+              </div>
+
+              <div className='problem' data-reveal=''>
+                <span className='tag'>O problema</span>
+                <div className='math'>
+                  <span>Pressa</span>
+                  <span className='op'>+</span>
+                  <span>código opaco</span>
+                  <span className='op'>=</span>
+                  <span>retrabalho</span>
+                </div>
+                <p>e a conta chega na manutenção.</p>
+              </div>
+            </div>
+
+            <div className='stock-compare'>
+              <div className='cmp' data-reveal=''>
+                <h3>Sem um parceiro técnico</h3>
+                <ul>
+                  {WITHOUT.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className='cmp with' data-reveal=''>
+                <h3>Com a Unscode</h3>
+                <ul>
+                  {WITH.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================== Serviços ===================== */}
+        <section className='section section-mint' id='services' aria-labelledby='services-title'>
+          <div className='wrap'>
+            <div className='sec-head center' data-reveal=''>
+              <span className='kicker'>Serviços</span>
+              <h2 className='sec-title' id='services-title'>
+                Do planejamento ao deploy, com um parceiro técnico alinhado ao seu produto.
+              </h2>
+            </div>
+
+            <div className='features'>
+              {SERVICES.map((service) => (
+                <article key={service.title} className='feature' data-reveal=''>
+                  <span className='glyph' aria-hidden>
+                    <svg viewBox='0 0 24 24'>{service.icon}</svg>
+                  </span>
+                  <h3>{service.title}</h3>
+                  <p>{service.text}</p>
+                </article>
+              ))}
+            </div>
+
+            <ul className='chips' data-reveal='' aria-label='Em todos os projetos'>
+              {EXTRAS.map((extra) => (
+                <li key={extra}>{extra}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ===================== Entrega contínua ===================== */}
+        <section className='section section-light' aria-labelledby='delivery-title'>
+          <div className='wrap two-col'>
             <div data-reveal=''>
               <span className='kicker'>Entrega contínua</span>
-              <h2 className='section-title' id='demo-title'>
+              <h2 className='sec-title' id='delivery-title'>
                 Um commit entra. A produção acompanha.
               </h2>
-              <p className='section-sub'>
+              <p className='sec-lead'>
                 Cada alteração passa por testes automatizados, revisão de código e um pipeline de CI/CD antes de
                 chegar aos seus usuários — sem deploys manuais nem sustos na sexta à noite.
               </p>
-
-              <Checklist
+              <Ticks
                 items={[
                   'Testes automatizados rodam em cada pull request',
                   'Nenhum merge sem code review',
@@ -283,193 +412,7 @@ export default function Home() {
               />
             </div>
 
-            <div className='card demo' data-reveal='' aria-label='Exemplo de uma alteração indo para produção'>
-              <div className='demo-head'>
-                <span className='eyebrow'>
-                  <span className='live' aria-hidden />
-                  Pipeline ao vivo
-                </span>
-                <span>Agora mesmo</span>
-              </div>
-
-              <div className='demo-product'>
-                <span className='demo-thumb' aria-hidden>
-                  <svg viewBox='0 0 24 24'>
-                    <circle cx='6' cy='6' r='2.5' />
-                    <circle cx='6' cy='18' r='2.5' />
-                    <circle cx='18' cy='8' r='2.5' />
-                    <path d='M6 8.5v7M18 10.5c0 4-6 3-10.2 6' />
-                  </svg>
-                </span>
-                <div>
-                  <div className='demo-name'>feat: checkout com Pix</div>
-                  <div className='demo-sku'>main · 4f2a9c1</div>
-                </div>
-                <div className='demo-stock'>
-                  <span className='demo-stock-label'>Versão</span>
-                  <span className='demo-stock-value'>
-                    <span className='stock-old' aria-hidden>
-                      1.4
-                    </span>
-                    <span className='stock-new'>1.5</span>
-                  </span>
-                </div>
-              </div>
-
-              <ul className='demo-log'>
-                <li>
-                  <span className='icon' aria-hidden>
-                    <svg viewBox='0 0 24 24'>
-                      <path d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3' />
-                    </svg>
-                  </span>
-                  Testes automatizados
-                  <span className='meta'>128 passaram</span>
-                </li>
-                <li>
-                  <span className='icon' aria-hidden>
-                    <svg viewBox='0 0 24 24'>
-                      <path d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z' />
-                      <circle cx='12' cy='12' r='3' />
-                    </svg>
-                  </span>
-                  Code review aprovado
-                  <span className='meta'>2 revisores</span>
-                </li>
-                <li>
-                  <span className='icon' aria-hidden>
-                    <svg viewBox='0 0 24 24'>
-                      <path d='M12 15V3M7 8l5-5 5 5' />
-                      <path d='M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4' />
-                    </svg>
-                  </span>
-                  Deploy concluído
-                  <span className='meta'>1m 42s</span>
-                </li>
-              </ul>
-
-              <div className='demo-platforms'>
-                <div className='demo-platform'>
-                  Homologação
-                  <span className='badge badge-live'>Atualizado</span>
-                </div>
-                <div className='demo-platform'>
-                  Produção
-                  <span className='badge badge-live'>Atualizado</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className='section' aria-labelledby='problem-title'>
-          <div className='container'>
-            <div className='section-head center' data-reveal=''>
-              <span className='kicker'>O desafio</span>
-              <h2 className='section-title' id='problem-title'>
-                Software que funciona hoje e continua funcionando amanhã.
-              </h2>
-              <p className='section-sub'>
-                Prazos que escorregam, código que ninguém quer tocar e deploys que dão medo. Projetos de software
-                costumam falhar pelos mesmos motivos — e quase todos são evitáveis.
-              </p>
-            </div>
-
-            <div className='math' data-reveal=''>
-              <strong>Pressa</strong> + <strong>código opaco</strong> = <strong>retrabalho</strong>
-              <span>e a conta chega na manutenção</span>
-            </div>
-
-            <div className='compare'>
-              <div className='card compare-card without' data-reveal=''>
-                <h3>Sem um parceiro técnico</h3>
-                <ul>
-                  {[
-                    'Entregas grandes e raras, sem visibilidade do progresso',
-                    'Código sem testes que ninguém tem coragem de mudar',
-                    'Deploys manuais e infraestrutura frágil',
-                    'Conhecimento preso na cabeça de quem escreveu',
-                  ].map((item) => (
-                    <li key={item}>
-                      <CrossIcon />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className='card compare-card with' data-reveal=''>
-                <h3>Com a Unscode</h3>
-                <ul>
-                  {[
-                    'Entregas iterativas, com demos frequentes e feedback contínuo',
-                    'Código legível, testado e revisado antes de cada merge',
-                    'CI/CD, ambientes por estágio, backups e alertas',
-                    'Documentação e handoff para a sua equipe',
-                  ].map((item) => (
-                    <li key={item}>
-                      <CheckIcon />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className='section' id='services' aria-labelledby='services-title'>
-          <div className='container'>
-            <div className='section-head center' data-reveal=''>
-              <span className='kicker'>Serviços</span>
-              <h2 className='section-title' id='services-title'>
-                Do planejamento ao deploy, com um parceiro técnico alinhado ao seu produto.
-              </h2>
-            </div>
-
-            <div className='features'>
-              {SERVICES.map((service) => (
-                <article key={service.title} className='card feature' data-reveal=''>
-                  <span className='feature-icon' aria-hidden>
-                    <svg viewBox='0 0 24 24'>{service.icon}</svg>
-                  </span>
-                  <h3>{service.title}</h3>
-                  <p>{service.text}</p>
-                </article>
-              ))}
-            </div>
-
-            <ul className='extras' data-reveal='' aria-label='Em todos os projetos'>
-              {EXTRAS.map((extra) => (
-                <li key={extra}>{extra}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className='section' id='process' aria-labelledby='process-title'>
-          <div className='container'>
-            <div className='section-head' data-reveal=''>
-              <span className='kicker'>Como trabalhamos</span>
-              <h2 className='section-title' id='process-title'>
-                Da ideia à produção em quatro etapas
-              </h2>
-            </div>
-
-            <ol className='steps'>
-              {STEPS.map((step) => (
-                <li key={step.title} className='card step' data-reveal=''>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className='section section-tight' aria-label='Compromissos'>
-          <div className='container'>
-            <div className='card stats' data-reveal=''>
+            <div className='stats-grid' data-reveal='' aria-label='Compromissos'>
               <div className='stat'>
                 <strong>100%</strong>
                 <span>do código revisado antes do merge</span>
@@ -490,20 +433,41 @@ export default function Home() {
           </div>
         </section>
 
-        <section className='section' id='integrations' aria-labelledby='integrations-title'>
-          <div className='container dev-grid'>
+        {/* ===================== Como trabalhamos ===================== */}
+        <section className='section section-sage' id='process' aria-labelledby='process-title'>
+          <div className='wrap'>
+            <div className='sec-head' data-reveal=''>
+              <span className='kicker'>Como trabalhamos</span>
+              <h2 className='sec-title' id='process-title'>
+                Da ideia à produção em quatro etapas
+              </h2>
+            </div>
+
+            <ol className='steps'>
+              {STEPS.map((step) => (
+                <li key={step.title} className='step' data-reveal=''>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ===================== Integrações ===================== */}
+        <section className='section section-dark' id='integrations' aria-labelledby='integrations-title'>
+          <div className='wrap two-col'>
             <div data-reveal=''>
               <span className='kicker'>APIs e integrações</span>
-              <h2 className='section-title' id='integrations-title'>
+              <h2 className='sec-title' id='integrations-title'>
                 Integrações que aguentam o mundo real.
               </h2>
-              <p className='section-sub'>
+              <p className='sec-lead'>
                 APIs mal documentadas, webhooks duplicados, serviços fora do ar. Desenhamos integrações que
                 continuam funcionando quando o outro lado falha — para que um problema externo não vire um
                 problema seu.
               </p>
-
-              <Checklist
+              <Ticks
                 items={[
                   'OAuth2 e escopos mínimos para cada sistema conectado',
                   'Webhooks idempotentes: o mesmo evento nunca é processado duas vezes',
@@ -513,7 +477,7 @@ export default function Home() {
               />
             </div>
 
-            <div className='card code' data-reveal='' aria-label='Exemplo de um webhook recebido por uma integração'>
+            <div className='code' data-reveal='' aria-label='Exemplo de um webhook recebido por uma integração'>
               <div className='code-head' aria-hidden>
                 <i />
                 <i />
@@ -527,7 +491,10 @@ export default function Home() {
                   {'\n'}
                   <span className='dim'>Content-Type: application/json</span>
                   {'\n\n'}
-                  {'{ "pedido": 1042, "status": "pago" }'}
+                  {'{ '}
+                  <span className='str'>&quot;pedido&quot;</span>: 1042, <span className='str'>&quot;status&quot;</span>:{' '}
+                  <span className='str'>&quot;pago&quot;</span>
+                  {' }'}
                 </code>
               </pre>
               <div className='code-result'>
@@ -544,45 +511,53 @@ export default function Home() {
           </div>
         </section>
 
-        <section className='section' id='stack' aria-labelledby='stack-title'>
-          <div className='container'>
-            <div className='section-head center' data-reveal=''>
+        {/* ===================== Stack ===================== */}
+        <section className='section section-light' id='stack' aria-labelledby='stack-title'>
+          <div className='wrap'>
+            <div className='sec-head center' data-reveal=''>
               <span className='kicker'>Stack</span>
-              <h2 className='section-title' id='stack-title'>
+              <h2 className='sec-title' id='stack-title'>
                 Tecnologias escolhidas pelo problema, não pela moda.
               </h2>
-              <p className='section-sub'>
+              <p className='sec-lead'>
                 Ferramentas maduras, bem documentadas e fáceis de contratar — para que o seu produto não dependa
                 de nós para evoluir.
               </p>
             </div>
 
-            <ul className='platforms'>
+            <ul className='tech-grid'>
               {STACK.map((tech) => (
-                <li key={tech.name} className='card platform' data-reveal=''>
+                <li key={tech.name} className='tech-card' data-reveal=''>
                   <span className='monogram' aria-hidden>
                     {tech.initials}
                   </span>
-                  <span className='platform-name'>{tech.name}</span>
-                  <span className='badge badge-soon'>{tech.area}</span>
+                  <span>
+                    <span className='tech-name'>{tech.name}</span>
+                    <span className='tech-area'>{tech.area}</span>
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section className='section' id='faq' aria-labelledby='faq-title'>
-          <div className='container'>
-            <div className='section-head center' data-reveal=''>
+        {/* ===================== FAQ ===================== */}
+        <section className='section section-mint' id='faq' aria-labelledby='faq-title'>
+          <div className='wrap faq-grid'>
+            <div className='faq-intro' data-reveal=''>
               <span className='kicker'>FAQ</span>
-              <h2 className='section-title' id='faq-title'>
+              <h2 className='sec-title' id='faq-title'>
                 Perguntas frequentes
               </h2>
+              <p className='sec-lead'>Não encontrou o que procurava? Fale com a gente.</p>
+              <a href={`mailto:${CONTACT_EMAIL}`} className='btn btn-dark'>
+                Fale conosco ↗
+              </a>
             </div>
 
             <div className='faq'>
               {FAQS.map((faq, index) => (
-                <details key={faq.question} className='card' data-reveal='' open={index === 0}>
+                <details key={faq.question} data-reveal='' open={index === 0}>
                   <summary>
                     {faq.question}
                     <svg viewBox='0 0 24 24' aria-hidden>
@@ -596,21 +571,18 @@ export default function Home() {
           </div>
         </section>
 
-        <section className='section' id='contact' aria-labelledby='contact-title'>
-          <div className='container'>
-            <div className='card cta' data-reveal=''>
-              <h2 className='section-title' id='contact-title'>
-                Tem um projeto em mente?
-              </h2>
-              <p className='section-sub'>
-                Conte o que você precisa construir. Respondemos com perguntas, ideias e um próximo passo claro.
-              </p>
+        {/* ===================== CTA final ===================== */}
+        <section className='section section-mint' id='contact' style={{ paddingTop: 0 }} aria-labelledby='contact-title'>
+          <div className='wrap'>
+            <div className='cta-panel' data-reveal=''>
+              <h2 id='contact-title'>Tem um projeto em mente?</h2>
+              <p>Conte o que você precisa construir. Respondemos com perguntas, ideias e um próximo passo claro.</p>
               <div className='hero-actions'>
-                <a href={`mailto:${CONTACT_EMAIL}`} className='btn btn-primary btn-lg'>
+                <a href={`mailto:${CONTACT_EMAIL}`} className='btn btn-dark'>
                   Fale conosco
                   <ArrowIcon />
                 </a>
-                <a href='#services' className='btn btn-ghost btn-lg'>
+                <a href='#services' className='btn btn-outline-dark'>
                   Conheça os serviços
                 </a>
               </div>
@@ -623,18 +595,21 @@ export default function Home() {
       </main>
 
       <footer className='site-footer'>
-        <div className='container footer-inner'>
-          <div className='flex items-center gap-3'>
-            <Unscode className='w-20' aria-hidden />
-            <p>&copy; {new Date().getFullYear()} Unscode. Engenharia de software · Cloud · UX</p>
+        <div className='wrap'>
+          <div className='footer-top'>
+            <div className='footer-brand'>
+              <Unscode aria-hidden />
+              <p>Engenharia de software · Cloud · UX</p>
+            </div>
+            <ul className='footer-links'>
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className='footer-links'>
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
-              </li>
-            ))}
-          </ul>
+          <p className='footer-bottom'>&copy; {new Date().getFullYear()} Unscode. Todos os direitos reservados.</p>
         </div>
       </footer>
 
