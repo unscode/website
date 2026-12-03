@@ -1,0 +1,28 @@
+---
+description: Follow project agent skills for git branch, commit, and PR workflows
+alwaysApply: true
+---
+
+# Follow agent skills for git workflows
+
+When the user asks to create a branch, start work on a new branch, commit, stage and commit, write a commit message, or open a pull request, **read and follow** the matching skill before acting:
+
+| User intent | Skill |
+|-------------|--------|
+| Create / cut / start a branch | `.agents/skills/create-branch/SKILL.md` |
+| Stage files and create a commit | `.agents/skills/create-commit/SKILL.md` |
+| Open / create a pull request | `.agents/skills/create-pr/SKILL.md` |
+
+## Do
+
+- Open the skill file first; treat its steps and hard rules as required
+- Prefer these skills over ad-hoc git habits when they conflict
+- Keep using existing user/project rules for push, amend, and destructive git (skills do not override those)
+- PR titles use Conventional Commits (`feat:`, `fix:`, `chore:`, …) per the create-pr skill; commit subjects stay in this repo's existing prose style unless the user asks otherwise
+
+## Do not
+
+- Create branches, commits, or PRs without the user asking (unless they invoked the skill for that purpose)
+- Skip the skill because the task seems simple
+- Invent a parallel workflow that ignores naming, base branch, staging, message style, or PR template in the skills
+- **Push to `main` or `develop`** — never `git push` (or force-push) into those branches. Work on a feature/chore/fix branch and open a PR instead. If the user asks to push to `main` or `develop`, refuse and suggest pushing the current topic branch (or creating one first).
