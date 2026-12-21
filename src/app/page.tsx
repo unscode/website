@@ -3,19 +3,11 @@ import Unscode from './components/icons/Unscode'
 import { HeaderRotatingPhrase } from './components/HeaderRotatingPhrase'
 import { NAV_LINKS } from './components/navLinks'
 import { HeroUntangle } from './components/HeroUntangle'
+import { ContactForm } from './components/ContactForm'
 import { ScrollReveal } from './components/ScrollReveal'
 import { SiteHeader } from './components/SiteHeader'
 import { SITE } from './site'
 
-const CONTACT_EMAIL = SITE.email
-
-function ArrowIcon() {
-  return (
-    <svg viewBox='0 0 24 24' aria-hidden>
-      <path d='M5 12h14M13 6l6 6-6 6' />
-    </svg>
-  )
-}
 
 function Ticks({ items }: { items: readonly string[] }) {
   return (
@@ -610,8 +602,8 @@ export default function Home() {
                 Perguntas frequentes
               </h2>
               <p className='sec-lead'>Não encontrou o que procurava? Fale com a gente.</p>
-              <a href={`mailto:${CONTACT_EMAIL}`} className='btn btn-dark'>
-                Fale conosco ↗
+              <a href='#contact' className='btn btn-dark'>
+                Fale conosco ↓
               </a>
             </div>
 
@@ -637,18 +629,7 @@ export default function Home() {
             <div className='cta-panel' data-reveal=''>
               <h2 id='contact-title'>Tem um projeto em mente?</h2>
               <p>Conte o que você precisa construir. Respondemos com perguntas, ideias e um próximo passo claro.</p>
-              <div className='hero-actions'>
-                <a href={`mailto:${CONTACT_EMAIL}`} className='btn btn-primary'>
-                  Fale conosco
-                  <ArrowIcon />
-                </a>
-                <a href='#services' className='btn btn-ghost'>
-                  Conheça os serviços
-                </a>
-              </div>
-              <p className='cta-email'>
-                ou escreva para <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-              </p>
+              <ContactForm />
             </div>
           </div>
         </section>
