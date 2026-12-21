@@ -1402,13 +1402,81 @@ html.dark .ticks li::before {
 
 .cta-panel .hero-actions { justify-content: center; }
 
-.cta-panel .cta-email { margin-top: 1.25rem; font-size: 0.9375rem; }
-
-.cta-panel .cta-email a {
-  color: var(--w-accent);
-  font-weight: 700;
-  text-underline-offset: 3px;
+/* Formulário de contato (dentro do .cta-panel, sempre escuro) */
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 36rem;
+  margin: 2rem auto 0;
+  text-align: left;
 }
+
+.contact-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--w-light);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.contact-form label small { color: var(--w-soft); font-weight: 500; }
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--w-tile-border);
+  border-radius: 8px;
+  background: var(--w-tile);
+  color: var(--w-light);
+  font: 500 1rem/1.4 var(--w-font);
+  transition: border-color 0.2s ease;
+}
+
+.contact-form textarea { resize: vertical; min-height: 8rem; }
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 2px solid var(--w-accent);
+  outline-offset: 1px;
+  border-color: var(--w-accent);
+}
+
+.contact-form-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form-captcha { min-height: 65px; }
+
+.cta-panel .contact-form-error {
+  margin: 0;
+  max-width: none;
+  color: var(--w-accent);
+  font-size: 0.9375rem;
+}
+
+.contact-form .btn { justify-self: start; }
+.contact-form .btn:disabled { opacity: 0.7; cursor: wait; }
+
+.contact-form-done {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  margin-top: 2rem;
+}
+
+.contact-form-done strong { font-size: 1.25rem; }
+.contact-form-done .btn { margin-top: 1rem; }
 
 /* =========================================================
    Footer

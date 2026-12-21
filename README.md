@@ -104,6 +104,19 @@ As regras para Claude Code, Cursor e afins estão em [`AGENTS.md`](AGENTS.md) (o
 - 📏 Regras do Cursor em [`.cursor/rules/`](.cursor/rules/)
 - 🛡️ Hooks em [`.cursor/hooks/`](.cursor/hooks/) que bloqueiam comandos destrutivos (`rm -rf`, `git reset --hard`, force-push na `main`) e a leitura de segredos (`.env`, chaves)
 
+## 📬 Formulário de contato
+
+A seção **Contato** envia para `POST /api/contato` (`src/app/api/contato/route.ts`), que valida os campos, confere o Captcha ([Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/)) e grava uma linha na planilha **Contatos do site Unscode** do Google Drive por meio de um Apps Script ([`scripts/contact-sheet/Code.gs`](scripts/contact-sheet/Code.gs), com as instruções de instalação no topo).
+
+| Variável | Onde | O que é |
+|---|---|---|
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Vercel (build) | Chave pública do widget Turnstile |
+| `TURNSTILE_SECRET_KEY` | Vercel | Chave secreta do Turnstile |
+| `SHEETS_WEBHOOK_URL` | Vercel | URL `/exec` do Apps Script publicado como app da Web |
+| `SHEETS_WEBHOOK_SECRET` | Vercel e Apps Script (`WEBHOOK_SECRET`) | Segredo compartilhado entre o site e o script |
+
+Para testar localmente, use as [chaves de teste do Turnstile](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) num `.env.local` (veja `.env.example`).
+
 ## ☁️ Deploy
 
 - ▲ **Vercel:** cada PR ganha um deploy de preview (check *Vercel* no PR); produção sai da `main`.
